@@ -9,7 +9,12 @@ def calculate_font_size(font: Font, text: str, rectangle: Rectangle, spacing: fl
     font_size *= min(scale_x, scale_y)
     return font_size
 
-def standard_button(x :float, y: float, width: float, height: float, line_thick: int, rect_fill_color: Color, rect_border_color: Color, text: str, font: Font, on_click: callable, text_spacing: float = 0.0):
+def standard_button(x :float, y: float, width: float, height: float, line_thick: int, rect_fill_color: Color, rect_border_color: Color, text: str, font: Font, on_click: callable, text_spacing: float = 0.0, enabled: bool = True):
+    text_color = BLACK
+    if not enabled:
+        rect_fill_color = DARKGRAY
+        text_color = GRAY
+
     rectangle = Rectangle(x, y, width, height)
     draw_rectangle_rec(rectangle, rect_fill_color)
     draw_rectangle_lines_ex(rectangle, line_thick, rect_border_color)
@@ -18,10 +23,10 @@ def standard_button(x :float, y: float, width: float, height: float, line_thick:
 
     text_pos_x = int(rectangle.x + (rectangle.width - text_size.x) / 2 - line_thick)
     text_pos_y = int(rectangle.y + (rectangle.height - text_size.y ) / 2)
-    draw_text(text, text_pos_x, text_pos_y, int(font_size), BLACK)
+    draw_text(text, text_pos_x, text_pos_y, int(font_size), text_color)
 
     mouse_pos = get_mouse_position()
-    if check_collision_point_rec(mouse_pos, rectangle) and is_mouse_button_released(0):
+    if enabled and check_collision_point_rec(mouse_pos, rectangle) and is_mouse_button_released(0):
         on_click()
 
 def standard_texture_button(texture: Texture, x: int, y: int):

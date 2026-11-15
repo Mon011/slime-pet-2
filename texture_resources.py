@@ -31,3 +31,10 @@ SLIME_ANIMATION = str(ASSETS / "entities" / "slime" / "animations" / "slime-pet-
 TUBE = str(ASSETS / "entities" / "tube" / "tube.png")
 
 COIN = str(ASSETS / "entities" / "coin.png")
+CHEST = str(ASSETS / "entities" / "chest.png")
+
+ITEMS = ASSETS / "items"
+
+def item_sprite(sprite_name: str) -> str:
+    return str(ITEMS / sprite_name)
+

@@ -3,10 +3,12 @@ from .game_state import GameState
 from .game_data import GameData
 
 class Singleton:
+    initial_game: bool
     previous_state: GameState
     state_data: GameData
 
     def __init__(self):
+        self.initial_game = True
         self._state = GameState.MENU
         self.previous_state = None
         self.state_data = GameData([])

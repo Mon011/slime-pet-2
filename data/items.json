@@ -1,0 +1,35 @@
+[
+    {
+        "id": 1,
+        "name": "Milk",
+        "description": "A cold bottle of fresh milk. Good for growing slimes.",
+        "healthpoints": 5,
+        "hunger": 20,
+        "mood_change": false,
+        "new_mood": "",
+        "sprite_name": "milk.png",
+        "cost": 5
+    },
+    {
+        "id": 2,
+        "name": "Egg",
+        "description": "A fresh egg.",
+        "healthpoints": 10,
+        "hunger": 15,
+        "mood_change": false,
+        "new_mood": "",
+        "sprite_name": "egg.png",
+        "cost": 4
+    },
+    {
+        "id": 3,
+        "name": "Coffee",
+        "description": "A strong cup of coffee.",
+        "healthpoints": 0,
+        "hunger": 5,
+        "mood_change": true,
+        "new_mood": "OPTIMISTIC",
+        "sprite_name": "coffee.png",
+        "cost": 8
+    }
+]
