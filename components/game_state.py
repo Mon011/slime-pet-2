@@ -12,3 +12,4 @@ class GameState(Enum):
     PLAYGROUND = 9
     FLOOPY_BIRD = 10
     GAME_OVER = 11
+    WHEEL_RACE = 12

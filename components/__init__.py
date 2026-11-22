@@ -11,3 +11,4 @@ from .controllable import Controllable
 from .obstacle import Obstacle
 from .gravity import Gravity
 from .collectible import Collectible
+from .ground import Ground

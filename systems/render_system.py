@@ -5,7 +5,7 @@ from pyray import *
 
 class RenderSystem(System):
     scale: float
-    textures: dict  
+    textures: dict
 
     def __init__(self, scale: float = DEFAULT_TEXTURE_SCALE):
         self.scale = scale
@@ -19,12 +19,14 @@ class RenderSystem(System):
 
         for entity in singleton.state_data.entities:
             render = entity.get_component(Render)
-            if render is None:
-                continue
-            used_textures.add(render.texture_path)
-
             position = entity.get_component(Position)
-            if position is not None:
+            if render is None or position is None:
+                continue
+
+            if render.texture_path is None:
+                self.render_rectangle(render, position)
+            else:
+                used_textures.add(render.texture_path)
                 self.render_entity(render, position)
 
         self._unload_unused_textures(used_textures)
@@ -32,9 +34,15 @@ class RenderSystem(System):
     def render_entity(self, render: Render, position: Position):
         texture = self.get_texture(render.texture_path)
 
-        source = render.source_rectangle
-        if source is None:
-            source = Rectangle(0, 0, texture.width, texture.height)
+        if render.is_animated:
+            current_frame = int(get_time() * render.animation_speed) % render.frames
+            frame_width = texture.width / render.frames
+            source = Rectangle(current_frame * texture.width / render.frames, 0, frame_width, texture.height)
+        else:
+            source = render.source_rectangle
+            if source is None:
+                source = Rectangle(0, 0, texture.width, texture.height)
+
         width = abs(source.width) * self.scale
         height = abs(source.height) * self.scale
 
@@ -42,6 +50,10 @@ class RenderSystem(System):
         destination = Rectangle(position.x + origin.x, position.y + origin.y, width, height)
 
         draw_texture_pro(texture, source, destination, origin, render.rotation, WHITE)
+        
+    def render_rectangle(self, render: Render, position: Position):
+        rectangle = render.source_rectangle
+        draw_rectangle_rec(Rectangle(position.x + rectangle.x, position.y + rectangle.y, rectangle.width, rectangle.height), render.color)
 
     def get_texture(self, path: str) -> Texture:
         if path not in self.textures:

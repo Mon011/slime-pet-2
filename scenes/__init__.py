@@ -9,3 +9,4 @@ from .shop_scene import ShopScene
 from .playground_scene import PlaygroundScene
 from .floopy_bird_scene import FloopyBirdScene
 from .game_over_scene import GameOverScene
+from .wheel_race_scene import WheelRaceScene

@@ -27,6 +27,7 @@ TOWN_BUTTON = str(ASSETS / "buttons" / "town-button.png")
 
 SLIME_SPRITE = str(ASSETS / "entities" / "slime" / "static" / "sprite-main.png")
 SLIME_ANIMATION = str(ASSETS / "entities" / "slime" / "animations" / "slime-pet-anim-1.gif")
+SLIME_WHEELCHAIR_ANIMATION = str(ASSETS / "entities" / "slime" / "animations" / "slime-wheelchair.png")
 
 TUBE = str(ASSETS / "entities" / "tube" / "tube.png")
 

@@ -67,4 +67,4 @@ class ItemCatalog:
                 return item
         return None
 
-item_catalog = ItemCatalog() //TODO: Change to database-like structure
+item_catalog = ItemCatalog() #TODO: Change to database-like structure

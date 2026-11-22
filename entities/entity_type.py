@@ -8,3 +8,4 @@ class EntityType(Enum):
     BORDER_LEFT = 5
     BORDER_RIGHT = 6
     COIN = 7
+    HURDLE = 8

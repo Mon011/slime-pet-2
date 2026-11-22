@@ -25,7 +25,7 @@ class Entity:
 
 SLIME_WIDTH = 34 * DEFAULT_TEXTURE_SCALE
 SLIME_HEIGHT = 24 * DEFAULT_TEXTURE_SCALE
-SLIME_SPEED = 5
+SLIME_SPEED = 10
 
 def create_slime(x: float, y: float) -> Entity:
     return Entity(
@@ -34,7 +34,7 @@ def create_slime(x: float, y: float) -> Entity:
         Position(x, y),
         Hitbox(Rectangle(0, 0, SLIME_WIDTH, SLIME_HEIGHT)),
         Movement(SLIME_SPEED, Direction.NONE),
-        Controllable(up=True, down=True, left=True, right=True, jump=True),
+        Controllable(up=True, down=True, left=True, right=True, jump=False),
         Gravity()
     )
 

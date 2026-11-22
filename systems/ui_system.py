@@ -27,6 +27,8 @@ class UISystem(System):
             self._scene = FloopyBirdScene()
         if(singleton.state == GameState.GAME_OVER):
             self._scene = GameOverScene()
+        if(singleton.state == GameState.WHEEL_RACE):
+            self._scene = WheelRaceScene()
             
         self._scene.load()
 
