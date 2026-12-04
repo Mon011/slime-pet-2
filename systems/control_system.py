@@ -2,12 +2,11 @@ from .system import System
 from components import *
 from entities import Entity
 from pyray import *
-from config import SCREEN_HEIGHT, BORDER_DOWN_MARGIN
+from config import GAME_HEIGHT, GAME_SCALE, BORDER_DOWN_MARGIN
 
 class ControlSystem(System):
 
-    BORDER_DOWN_MARGIN = 20
-    BASE_JUMP_POWER = 700
+    BASE_JUMP_POWER = 350
 
     def load(self):
         pass
@@ -19,8 +18,41 @@ class ControlSystem(System):
                 self._move(entity, controllable)
                 self._include_gravity_force(entity, controllable)
 
+        self._handle_clicks()
+
     def unload(self):
         pass
+
+    def _handle_clicks(self):
+        if not is_mouse_button_released(MOUSE_BUTTON_LEFT):
+            return
+
+        mouse = self._get_game_mouse_position()
+        for entity in list(singleton.state_data.entities):
+            clickable = entity.get_component(Clickable)
+            if clickable is None:
+                continue
+
+            hitbox = self._get_hitbox_rectangle(entity)
+            if hitbox is not None and check_collision_point_rec(mouse, hitbox):
+                clickable.on_click()
+
+    def _get_game_mouse_position(self) -> Vector2:
+        mouse = get_mouse_position()
+        return Vector2(mouse.x / GAME_SCALE, mouse.y / GAME_SCALE)
+
+    def _get_hitbox_rectangle(self, entity: Entity) -> Rectangle:
+        hitbox = entity.get_component(Hitbox)
+        position = entity.get_component(Position)
+        if hitbox is None or position is None:
+            return None
+
+        return Rectangle(
+            position.x + hitbox.rectangle.x,
+            position.y + hitbox.rectangle.y,
+            hitbox.rectangle.width,
+            hitbox.rectangle.height,
+        )
 
     def _move(self, entity: Entity, controllable: Controllable):
         position = entity.get_component(Position)
@@ -47,9 +79,9 @@ class ControlSystem(System):
         if controllable.jump and controllable.is_falling:
             delta = get_frame_time()
             position.y += movement.jump_force * delta #TODO: Assign jump force parameter later
-            movement.jump_force += 1200 * delta
+            movement.jump_force += 600 * delta
         elif not controllable.jump and controllable.is_falling:
-            position.y += 5 # TODO: Put to variable
+            position.y += 2.5 # TODO: Put to variable
 
 
 
@@ -67,7 +99,7 @@ class ControlSystem(System):
         position = entity.get_component(Position)
         grounds = self._get_grounds()
         if not grounds:
-            return position.y >= SCREEN_HEIGHT - BORDER_DOWN_MARGIN
+            return position.y >= GAME_HEIGHT - BORDER_DOWN_MARGIN
 
         bottom = self._get_bottom(entity)
         return any(bottom >= self._get_top(ground) for ground in grounds)

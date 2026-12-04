@@ -15,8 +15,8 @@ class PlaygroundScene(Scene):
 
     def render(self):
         clear_background(DARKGRAY)
-        button.standard_button(int(SCREEN_WIDTH * 0.10), int(SCREEN_HEIGHT * 0.1), 150 * DEFAULT_TEXTURE_SCALE, 60 * DEFAULT_TEXTURE_SCALE, 2, GRAY, BLACK, "Floppy Slime", get_font_default(), lambda: navigate_to(GameState.FLOOPY_BIRD))
-        button.standard_button(int(SCREEN_WIDTH * 0.60), int(SCREEN_HEIGHT * 0.1), 150 * DEFAULT_TEXTURE_SCALE, 60 * DEFAULT_TEXTURE_SCALE, 2, GRAY, BLACK, "Wheel Race", get_font_default(), lambda: navigate_to(GameState.WHEEL_RACE))
+        button.standard_button(int(SCREEN_WIDTH * 0.10), int(SCREEN_HEIGHT * 0.1), 150 * Scale.DOUBLED, 60 * Scale.DOUBLED, 2, GRAY, BLACK, "Floppy Slime", get_font_default(), lambda: navigate_to(GameState.FLOOPY_BIRD))
+        button.standard_button(int(SCREEN_WIDTH * 0.60), int(SCREEN_HEIGHT * 0.1), 150 * Scale.DOUBLED, 60 * Scale.DOUBLED, 2, GRAY, BLACK, "Wheel Race", get_font_default(), lambda: navigate_to(GameState.WHEEL_RACE))
         button.multiple_state_button(self.map_button, int(SCREEN_WIDTH * 0.80), int(SCREEN_HEIGHT * 0.75), Scale.DOUBLED, navigate_to_map)
 
     def unload(self):

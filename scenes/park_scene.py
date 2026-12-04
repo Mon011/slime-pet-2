@@ -1,11 +1,11 @@
 from pyray import *
 from .scene import Scene
 from config import *
-from components import singleton, GameState
+from components import singleton, GameState, Render
 import ui_components.buttons as button
 import ui_components.bars as bar
 import ui_components.items as items_ui
-from entities import slime_data, item_catalog
+from entities import Entity, slime_data, item_catalog, create_pet_slime, SLIME_WIDTH, PET_SLIME_SCALE, SLIME_ANIMATION_FRAMES, SLIME_ANIMATION_SPEED
 from events import on_event
 from systems.item_management_system import OnItemUseEvent
 import texture_resources as tex
@@ -31,6 +31,7 @@ class ParkScene(Scene):
     chest_texture: Texture2D
     item_textures: dict
     chest_open: bool
+    slime: Entity
 
     def load(self):
         self.background = load_texture(tex.PARK_BACKGROUND)
@@ -38,17 +39,16 @@ class ParkScene(Scene):
         self.health_bar_logo = load_texture(tex.HEALTH_BAR_LOGO)
         self.hunger_bar_logo = load_texture(tex.HUNGER_BAR_LOGO)
         self.progress_bar_texture = load_texture_from_image(bar.progress_bar_image)
-        self.main_sprite_texture = load_texture(tex.SLIME_SPRITE)
         self.chest_texture = load_texture(tex.CHEST)
         self.item_textures = items_ui.load_item_textures(item_catalog.items)
         self.chest_open = False
+        self.slime = self._add_slime()
 
     def render(self):
         draw_texture_ex(self.background, [0, 0], 0, 1, WHITE)
         button.multiple_state_button(self.town_button, int(SCREEN_WIDTH * 0.85), int(SCREEN_HEIGHT * 0.75), Scale.DOUBLED, navigate_to_town)
         bar.progress_bar(self.progress_bar_texture, self.health_bar_logo, int(SCREEN_WIDTH * 0.65), int(SCREEN_HEIGHT * 0.05), slime_data.healthpoints, MAX_HEALTHPOINTS, RED)
         bar.progress_bar(self.progress_bar_texture, self.hunger_bar_logo, int(SCREEN_WIDTH * 0.65), int(SCREEN_HEIGHT * 0.13), slime_data.hunger, MAX_HUNGER, RED)
-        draw_texture_ex(self.main_sprite_texture, [SCREEN_WIDTH / 2 - self.main_sprite_texture.width * Scale.QUADRUPLED / 2, int(SCREEN_HEIGHT * 0.75)], 0, Scale.QUADRUPLED, WHITE)
         self._render_chest()
 
     def unload(self):
@@ -57,9 +57,35 @@ class ParkScene(Scene):
         unload_texture(self.health_bar_logo)
         unload_texture(self.hunger_bar_logo)
         unload_texture(self.progress_bar_texture)
-        unload_texture(self.main_sprite_texture)
         unload_texture(self.chest_texture)
         items_ui.unload_item_textures(self.item_textures)
+        self._remove_slime()
+
+    def _add_slime(self) -> Entity:
+        x = (GAME_WIDTH - SLIME_WIDTH * PET_SLIME_SCALE) / 2
+        y = GAME_HEIGHT * 0.75
+        slime = create_pet_slime(x, y, self._play_slime_animation)
+        singleton.state_data.entities.append(slime)
+        return slime
+
+    def _remove_slime(self):
+        if self.slime in singleton.state_data.entities:
+            singleton.state_data.entities.remove(self.slime)
+
+    def _play_slime_animation(self):
+        render = self.slime.get_component(Render)
+        render.texture_path = tex.SLIME_ANIMATION
+        render.is_animated = True
+        render.frames = SLIME_ANIMATION_FRAMES
+        render.animation_speed = SLIME_ANIMATION_SPEED
+        render.animation_start_time = get_time()
+        render.on_animation_end = self._stop_slime_animation
+
+    def _stop_slime_animation(self):
+        render = self.slime.get_component(Render)
+        render.texture_path = tex.SLIME_SPRITE
+        render.is_animated = False
+        render.on_animation_end = None
 
     def _render_chest(self):
         chest = self._get_chest_rectangle()

@@ -1,20 +1,28 @@
 from .system import System
 from components import *
-from config import DEFAULT_TEXTURE_SCALE
+from config import GAME_WIDTH, GAME_HEIGHT, GAME_SCALE
 from pyray import *
 
 class RenderSystem(System):
-    scale: float
     textures: dict
+    target: RenderTexture
 
-    def __init__(self, scale: float = DEFAULT_TEXTURE_SCALE):
-        self.scale = scale
+    def __init__(self):
         self.textures = {}
+        self.target = None
 
     def load(self):
-        pass
+        self.target = load_render_texture(GAME_WIDTH, GAME_HEIGHT)
 
     def update(self):
+        begin_texture_mode(self.target)
+        clear_background(BLANK)
+        self._render_entities()
+        end_texture_mode()
+
+        self._render_to_screen()
+
+    def _render_entities(self):
         used_textures = set()
 
         for entity in singleton.state_data.entities:
@@ -26,16 +34,20 @@ class RenderSystem(System):
             if render.texture_path is None:
                 self.render_rectangle(render, position)
             else:
-                used_textures.add(render.texture_path)
                 self.render_entity(render, position)
+                used_textures.add(render.texture_path)
 
         self._unload_unused_textures(used_textures)
 
     def render_entity(self, render: Render, position: Position):
+        if render.is_animated and self._is_animation_finished(render):
+            render.on_animation_end()
+
         texture = self.get_texture(render.texture_path)
 
         if render.is_animated:
-            current_frame = int(get_time() * render.animation_speed) % render.frames
+            elapsed = get_time() - render.animation_start_time
+            current_frame = int(elapsed * render.animation_speed) % render.frames
             frame_width = texture.width / render.frames
             source = Rectangle(current_frame * texture.width / render.frames, 0, frame_width, texture.height)
         else:
@@ -43,17 +55,28 @@ class RenderSystem(System):
             if source is None:
                 source = Rectangle(0, 0, texture.width, texture.height)
 
-        width = abs(source.width) * self.scale
-        height = abs(source.height) * self.scale
+        width = abs(source.width) * render.scale
+        height = abs(source.height) * render.scale
 
         origin = Vector2(width / 2, height / 2)
         destination = Rectangle(position.x + origin.x, position.y + origin.y, width, height)
 
         draw_texture_pro(texture, source, destination, origin, render.rotation, WHITE)
         
+    def _is_animation_finished(self, render: Render) -> bool:
+        if render.on_animation_end is None:
+            return False
+        duration = render.frames / render.animation_speed
+        return get_time() - render.animation_start_time >= duration
+
     def render_rectangle(self, render: Render, position: Position):
         rectangle = render.source_rectangle
         draw_rectangle_rec(Rectangle(position.x + rectangle.x, position.y + rectangle.y, rectangle.width, rectangle.height), render.color)
+
+    def _render_to_screen(self):
+        source = Rectangle(0, 0, GAME_WIDTH, -GAME_HEIGHT)
+        destination = Rectangle(0, 0, GAME_WIDTH * GAME_SCALE, GAME_HEIGHT * GAME_SCALE)
+        draw_texture_pro(self.target.texture, source, destination, Vector2(0, 0), 0, WHITE)
 
     def get_texture(self, path: str) -> Texture:
         if path not in self.textures:
@@ -68,3 +91,7 @@ class RenderSystem(System):
         for texture in self.textures.values():
             unload_texture(texture)
         self.textures.clear()
+
+        if self.target is not None:
+            unload_render_texture(self.target)
+            self.target = None

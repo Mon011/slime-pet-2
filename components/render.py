@@ -9,8 +9,11 @@ class Render(Component):
     frames: int
     rotation: int
     color: Color
+    scale: float
+    animation_start_time: float
+    on_animation_end: callable
 
-    def __init__(self, texture_path = None, source_rectangle = None, is_animated = False, rotation = 0, animation_speed = 10, color = None, frames = 0):
+    def __init__(self, texture_path = None, source_rectangle = None, is_animated = False, rotation = 0, animation_speed = 10, color = None, frames = 0, scale = 1, animation_start_time = 0, on_animation_end = None):
         self.texture_path = texture_path
         self.source_rectangle = source_rectangle
         self.is_animated = is_animated
@@ -18,4 +21,7 @@ class Render(Component):
         self.color = color
         self.rotation = rotation
         self.frames = frames
+        self.scale = scale
+        self.animation_start_time = animation_start_time
+        self.on_animation_end = on_animation_end
 

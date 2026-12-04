@@ -1,7 +1,7 @@
 import random
 from components import singleton, Position, Movement, Hitbox
 from components.direction import Direction
-from config import SCREEN_WIDTH, SCREEN_HEIGHT
+from config import GAME_WIDTH, GAME_HEIGHT
 from entities import Entity, EntityType, create_slime, create_border_up, create_border_down, create_coin, SLIME_HEIGHT, COIN_WIDTH, COIN_HEIGHT
 from events import on_event, OnCoinIncreaseEvent
 from minigames.minigame import Minigame
@@ -9,13 +9,13 @@ from .entities import create_tubes, TUBE_WIDTH, TUBE_SPEED
 
 class FloopyBird(Minigame):
     MAX_TUBES = 50
-    TUBE_GAP = 200
-    TUBE_SPACING = 300
-    TUBE_MIN_HEIGHT = 60
+    TUBE_GAP = 100
+    TUBE_SPACING = 150
+    TUBE_MIN_HEIGHT = 30
     COIN_GRANT_VALUE = 1
 
     def start(self):
-        self.add_entity(create_slime(SCREEN_WIDTH * 0.2, (SCREEN_HEIGHT - SLIME_HEIGHT) / 2))
+        self.add_entity(create_slime(GAME_WIDTH * 0.2, (GAME_HEIGHT - SLIME_HEIGHT) / 2))
         self.add_entity(create_border_up(is_deadly=True))
         self.add_entity(create_border_down(is_deadly=True))
 
@@ -34,11 +34,11 @@ class FloopyBird(Minigame):
 
     def _generate_tubes(self):
         tubes = self._get_tubes()
-        last_x = max((t.get_component(Position).x for t in tubes), default=SCREEN_WIDTH - self.TUBE_SPACING)
+        last_x = max((t.get_component(Position).x for t in tubes), default=GAME_WIDTH - self.TUBE_SPACING)
 
         while len(tubes) + 1 <= self.MAX_TUBES:
             last_x += self.TUBE_SPACING
-            gap_y = random.randint(self.TUBE_MIN_HEIGHT, SCREEN_HEIGHT - self.TUBE_MIN_HEIGHT - self.TUBE_GAP)
+            gap_y = random.randint(self.TUBE_MIN_HEIGHT, GAME_HEIGHT - self.TUBE_MIN_HEIGHT - self.TUBE_GAP)
             for tube in create_tubes(last_x, gap_y, self.TUBE_GAP):
                 self.add_entity(tube)
                 tubes.append(tube)
