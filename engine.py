@@ -24,7 +24,7 @@ class Engine:
         init_window(SCREEN_WIDTH, SCREEN_HEIGHT, res.TITLE)
         # set_exit_key(KEY_NULL)
         set_target_fps(TARGET_FPS)
-        self.systems = [UISystem(), SurvivalSystem(), EntityGeneratorSystem(), ControlSystem(), MovementSystem(), CollisionSystem(), RenderSystem()]
+        self.systems = [UISystem(), SurvivalSystem(), EntityGeneratorSystem(), ControlSystem(), MovementSystem(), CollisionSystem(), RenderSystem(), HudSystem()]
         self.background_systems = [GameSaveSystem(), ItemManagementSystem()]
         self._load_background_systems()
         self._load_systems()

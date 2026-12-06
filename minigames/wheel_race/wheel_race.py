@@ -1,9 +1,7 @@
 import random
 from components import singleton, Position, Movement, Hitbox
-from components.direction import Direction
 from config import GAME_WIDTH, GAME_HEIGHT
 from entities import Entity, EntityType, create_slime, create_border_up, create_border_down, create_coin, SLIME_HEIGHT, COIN_WIDTH, COIN_HEIGHT
-from events import on_event, OnCoinIncreaseEvent
 from minigames.minigame import Minigame
 from .entities import create_hurdle, create_wheelchair_slime, create_ground_border_down, HURDLE_WIDTH, GROUND_HEIGHT
 from random import randint
@@ -48,7 +46,7 @@ class WheelRace(Minigame):
 
     def _generate_coin(self, hurdle_x: float, gap_y: float) -> Entity:
         x = hurdle_x + (HURDLE_WIDTH - COIN_WIDTH) / 2
-        return create_coin(x, GAME_HEIGHT - GROUND_HEIGHT - self.HURDLE_HEIGHT * 4, self._collect_coin, Movement(5 , Direction.LEFT))
+        return create_coin(x, GAME_HEIGHT - GROUND_HEIGHT - self.HURDLE_HEIGHT * 4, self._collect_coin, Movement(5, x=-1))
 
     def _collect_coin(self):
-        on_event(OnCoinIncreaseEvent(self.COIN_GRANT_VALUE))
+        self.collect_coins(self.COIN_GRANT_VALUE)

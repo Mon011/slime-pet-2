@@ -6,6 +6,7 @@ from entities import slime_data, item_catalog, Item
 from events import on_event
 from systems.item_management_system import OnItemBuyEvent, can_afford, is_chest_full
 import ui_components.buttons as button
+import ui_components.alignment as alignment
 import ui_components.bars as bar
 import ui_components.items as items_ui
 import texture_resources as tex
@@ -34,9 +35,6 @@ class ShopScene(Scene):
 
     background: Texture2D
     map_button: Texture2D
-    health_bar_logo: Texture2D
-    hunger_bar_logo: Texture2D
-    progress_bar_texture: Texture2D
     money_bar_texture: Texture2D
     coin_texture: Texture2D
     item_textures: dict
@@ -47,9 +45,6 @@ class ShopScene(Scene):
     def load(self):
         self.background = load_texture(tex.SHOP_BACKGROUND)
         self.map_button = load_texture(tex.MAP_BUTTON)
-        self.health_bar_logo = load_texture(tex.HEALTH_BAR_LOGO)
-        self.hunger_bar_logo = load_texture(tex.HUNGER_BAR_LOGO)
-        self.progress_bar_texture = load_texture_from_image(bar.progress_bar_image)
         self.money_bar_texture = load_texture(tex.MONEY_BAR)
         self.coin_texture = load_texture(tex.COIN)
         self.shop_items = item_catalog.items[:self.SLOT_COUNT]
@@ -76,15 +71,12 @@ class ShopScene(Scene):
         elif get_time() < self.message_until:
             self._draw_message()
 
-        button.multiple_state_button(self.map_button, int(SCREEN_WIDTH * 0.80), int(SCREEN_HEIGHT * 0.75), Scale.DOUBLED, navigate_to_map)
+        button.multiple_state_button(self.map_button, *alignment.bottom_right_corner(self.map_button, Scale.DOUBLED), Scale.DOUBLED, navigate_to_map)
         bar.value_bar(self.money_bar_texture, str(slime_data.coins), int(SCREEN_WIDTH * 0.82), int(SCREEN_HEIGHT * 0.05), self.money_bar_texture.width * 3 // 2)
 
     def unload(self):
         unload_texture(self.background)
         unload_texture(self.map_button)
-        unload_texture(self.health_bar_logo)
-        unload_texture(self.hunger_bar_logo)
-        unload_texture(self.progress_bar_texture)
         unload_texture(self.money_bar_texture)
         unload_texture(self.coin_texture)
         items_ui.unload_item_textures(self.item_textures)

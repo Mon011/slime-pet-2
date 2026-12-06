@@ -1,9 +1,7 @@
 import random
 from components import singleton, Position, Movement, Hitbox
-from components.direction import Direction
 from config import GAME_WIDTH, GAME_HEIGHT
 from entities import Entity, EntityType, create_slime, create_border_up, create_border_down, create_coin, SLIME_HEIGHT, COIN_WIDTH, COIN_HEIGHT
-from events import on_event, OnCoinIncreaseEvent
 from minigames.minigame import Minigame
 from .entities import create_tubes, TUBE_WIDTH, TUBE_SPEED
 
@@ -47,10 +45,10 @@ class FloopyBird(Minigame):
     def _generate_coin(self, tube_x: float, gap_y: float) -> Entity:
         x = tube_x + (TUBE_WIDTH - COIN_WIDTH) / 2
         y = gap_y + (self.TUBE_GAP - COIN_HEIGHT) / 2
-        return create_coin(x, y, self._collect_coin, Movement(TUBE_SPEED, Direction.LEFT))
+        return create_coin(x, y, self._collect_coin, Movement(TUBE_SPEED, x=-1))
 
     def _collect_coin(self):
-        on_event(OnCoinIncreaseEvent(self.COIN_GRANT_VALUE))
+        self.collect_coins(self.COIN_GRANT_VALUE)
 
     def _get_tubes(self) -> list[Entity]:
         return [e for e in singleton.state_data.entities if e.type == EntityType.TUBE]

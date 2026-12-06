@@ -1,7 +1,6 @@
 import typing
 from pyray import Rectangle
 from components import Component, Render, Position, Hitbox, Movement, Controllable, Gravity, Obstacle, Collectible, Clickable
-from components.direction import Direction
 from config import GAME_WIDTH, GAME_HEIGHT
 import texture_resources as tex
 from .entity_type import EntityType
@@ -33,7 +32,7 @@ def create_slime(x: float, y: float) -> Entity:
         Render(tex.SLIME_SPRITE),
         Position(x, y),
         Hitbox(Rectangle(0, 0, SLIME_WIDTH, SLIME_HEIGHT)),
-        Movement(SLIME_SPEED, Direction.NONE),
+        Movement(SLIME_SPEED),
         Controllable(up=True, down=True, left=True, right=True, jump=False),
         Gravity()
     )

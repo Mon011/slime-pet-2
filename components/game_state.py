@@ -13,3 +13,4 @@ class GameState(Enum):
     FLOOPY_BIRD = 10
     GAME_OVER = 11
     WHEEL_RACE = 12
+    SLIME_SHOT = 13

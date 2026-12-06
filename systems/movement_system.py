@@ -1,22 +1,8 @@
 import math
 from .system import System
 from components import *
-from components.direction import Direction
 
 class MovementSystem(System):
-    DIAGONAL = math.sqrt(0.5)
-    DIRECTION_VECTORS = {
-        Direction.NONE: (0, 0),
-        Direction.TOP: (0, -1),
-        Direction.TOP_RIGHT: (DIAGONAL, -DIAGONAL),
-        Direction.RIGHT: (1, 0),
-        Direction.BOTTOM_RIGHT: (DIAGONAL, DIAGONAL),
-        Direction.BOTTOM: (0, 1),
-        Direction.BOTTOM_LEFT: (-DIAGONAL, DIAGONAL),
-        Direction.LEFT: (-1, 0),
-        Direction.TOP_LEFT: (-DIAGONAL, -DIAGONAL),
-    }
-
     def load(self):
         pass
 
@@ -27,9 +13,13 @@ class MovementSystem(System):
             if movement is None or position is None:
                 continue
 
-            dx, dy = self.DIRECTION_VECTORS[movement.direction]
-            position.x += dx * movement.speed
-            position.y += dy * movement.speed
+            length = math.hypot(movement.x, movement.y)
+            
+            if length == 0:
+                continue
+
+            position.x += movement.x / length * movement.speed
+            position.y += movement.y / length * movement.speed
 
     def unload(self):
         pass

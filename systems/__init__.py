@@ -8,3 +8,4 @@ from .control_system import ControlSystem
 from .movement_system import MovementSystem
 from .game_save_system import GameSaveSystem
 from .item_management_system import ItemManagementSystem
+from .hud_system import HudSystem

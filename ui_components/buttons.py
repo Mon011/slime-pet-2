@@ -39,7 +39,7 @@ def multiple_state_button(texture: Texture2D, x: int, y: int, scale: int, on_cli
     scaled_width = texture.width * scale
 
     button_bounds = Rectangle(x, y, scaled_width, scaled_height)
-    source_rec = Rectangle(x, y, texture.width, frame_height)
+    source_rec = Rectangle(0, 0, texture.width, frame_height)
 
     mouse_point = get_mouse_position()
     state = 0

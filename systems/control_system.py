@@ -33,26 +33,14 @@ class ControlSystem(System):
             if clickable is None:
                 continue
 
-            hitbox = self._get_hitbox_rectangle(entity)
-            if hitbox is not None and check_collision_point_rec(mouse, hitbox):
+            hitbox = entity.get_component(Hitbox)
+            position = entity.get_component(Position)
+            if hitbox is not None and position is not None and hitbox_contains_point(hitbox, position, mouse):
                 clickable.on_click()
 
     def _get_game_mouse_position(self) -> Vector2:
         mouse = get_mouse_position()
         return Vector2(mouse.x / GAME_SCALE, mouse.y / GAME_SCALE)
-
-    def _get_hitbox_rectangle(self, entity: Entity) -> Rectangle:
-        hitbox = entity.get_component(Hitbox)
-        position = entity.get_component(Position)
-        if hitbox is None or position is None:
-            return None
-
-        return Rectangle(
-            position.x + hitbox.rectangle.x,
-            position.y + hitbox.rectangle.y,
-            hitbox.rectangle.width,
-            hitbox.rectangle.height,
-        )
 
     def _move(self, entity: Entity, controllable: Controllable):
         position = entity.get_component(Position)

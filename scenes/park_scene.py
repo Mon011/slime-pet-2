@@ -3,7 +3,7 @@ from .scene import Scene
 from config import *
 from components import singleton, GameState, Render
 import ui_components.buttons as button
-import ui_components.bars as bar
+import ui_components.alignment as alignment
 import ui_components.items as items_ui
 from entities import Entity, slime_data, item_catalog, create_pet_slime, SLIME_WIDTH, PET_SLIME_SCALE, SLIME_ANIMATION_FRAMES, SLIME_ANIMATION_SPEED
 from events import on_event
@@ -25,9 +25,7 @@ class ParkScene(Scene):
 
     background: Texture2D
     town_button: Texture2D
-    health_bar_logo: Texture2D
-    hunger_bar_logo: Texture2D
-    progress_bar_texture: Texture2D
+    back_button: Texture2D
     chest_texture: Texture2D
     item_textures: dict
     chest_open: bool
@@ -36,9 +34,7 @@ class ParkScene(Scene):
     def load(self):
         self.background = load_texture(tex.PARK_BACKGROUND)
         self.town_button = load_texture(tex.TOWN_BUTTON)
-        self.health_bar_logo = load_texture(tex.HEALTH_BAR_LOGO)
-        self.hunger_bar_logo = load_texture(tex.HUNGER_BAR_LOGO)
-        self.progress_bar_texture = load_texture_from_image(bar.progress_bar_image)
+        self.back_button = load_texture(tex.BACK_BUTTON)
         self.chest_texture = load_texture(tex.CHEST)
         self.item_textures = items_ui.load_item_textures(item_catalog.items)
         self.chest_open = False
@@ -46,17 +42,14 @@ class ParkScene(Scene):
 
     def render(self):
         draw_texture_ex(self.background, [0, 0], 0, 1, WHITE)
-        button.multiple_state_button(self.town_button, int(SCREEN_WIDTH * 0.85), int(SCREEN_HEIGHT * 0.75), Scale.DOUBLED, navigate_to_town)
-        bar.progress_bar(self.progress_bar_texture, self.health_bar_logo, int(SCREEN_WIDTH * 0.65), int(SCREEN_HEIGHT * 0.05), slime_data.healthpoints, MAX_HEALTHPOINTS, RED)
-        bar.progress_bar(self.progress_bar_texture, self.hunger_bar_logo, int(SCREEN_WIDTH * 0.65), int(SCREEN_HEIGHT * 0.13), slime_data.hunger, MAX_HUNGER, RED)
+        button.multiple_state_button(self.town_button, *alignment.bottom_right_corner(self.town_button, Scale.DOUBLED), Scale.DOUBLED, navigate_to_town)
+        button.multiple_state_button(self.back_button, *alignment.bottom_left_corner(self.back_button, Scale.TRIPLED), Scale.TRIPLED, navigate_to_menu)
         self._render_chest()
 
     def unload(self):
         unload_texture(self.background)
         unload_texture(self.town_button)
-        unload_texture(self.health_bar_logo)
-        unload_texture(self.hunger_bar_logo)
-        unload_texture(self.progress_bar_texture)
+        unload_texture(self.back_button)
         unload_texture(self.chest_texture)
         items_ui.unload_item_textures(self.item_textures)
         self._remove_slime()
@@ -157,3 +150,6 @@ class ParkScene(Scene):
 
 def navigate_to_town():
     singleton.state = GameState.TOWN
+
+def navigate_to_menu():
+    singleton.state = GameState.MENU

@@ -1,4 +1,3 @@
-from .direction import Direction
 from .component import Component
 
 class Position(Component):

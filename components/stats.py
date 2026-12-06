@@ -3,9 +3,9 @@ from .component import Component
 class Stats(Component):
     health: int
     damage: int
-    defence: int
+    is_projectile: bool
 
-    def __init__(self, health, damage, defence):
+    def __init__(self, health, damage, is_projectile = False):
         self.health = health
         self.damage = damage
-        self.defence = defence
+        self.is_projectile = is_projectile

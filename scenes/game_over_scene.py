@@ -8,6 +8,7 @@ import ui_components.buttons as button
 class GameOverScene(Scene):
     TITLE = "GAME OVER"
     TITLE_FONT_SIZE = 80
+    COINS_FONT_SIZE = 36
     BUTTON_WIDTH = 200
     BUTTON_HEIGHT = 60
     BUTTON_MARGIN = 40
@@ -20,6 +21,10 @@ class GameOverScene(Scene):
 
         title_width = measure_text(self.TITLE, self.TITLE_FONT_SIZE)
         draw_text(self.TITLE, (SCREEN_WIDTH - title_width) // 2, int(SCREEN_HEIGHT * 0.3), self.TITLE_FONT_SIZE, RED)
+
+        coins_text = f"Coins collected: {singleton.state_data.collected_coins}"
+        coins_width = measure_text(coins_text, self.COINS_FONT_SIZE)
+        draw_text(coins_text, (SCREEN_WIDTH - coins_width) // 2, int(SCREEN_HEIGHT * 0.44), self.COINS_FONT_SIZE, GOLD)
 
         buttons_width = self.BUTTON_WIDTH * 2 + self.BUTTON_MARGIN
         left_x = (SCREEN_WIDTH - buttons_width) // 2

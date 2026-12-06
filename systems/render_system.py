@@ -31,7 +31,9 @@ class RenderSystem(System):
             if render is None or position is None:
                 continue
 
-            if render.texture_path is None:
+            if render.radius is not None:
+                self.render_circle(render, position)
+            elif render.texture_path is None:
                 self.render_rectangle(render, position)
             else:
                 self.render_entity(render, position)
@@ -61,7 +63,7 @@ class RenderSystem(System):
         origin = Vector2(width / 2, height / 2)
         destination = Rectangle(position.x + origin.x, position.y + origin.y, width, height)
 
-        draw_texture_pro(texture, source, destination, origin, render.rotation, WHITE)
+        draw_texture_pro(texture, source, destination, origin, render.rotation, render.color if render.color is not None else WHITE)
         
     def _is_animation_finished(self, render: Render) -> bool:
         if render.on_animation_end is None:
@@ -72,6 +74,10 @@ class RenderSystem(System):
     def render_rectangle(self, render: Render, position: Position):
         rectangle = render.source_rectangle
         draw_rectangle_rec(Rectangle(position.x + rectangle.x, position.y + rectangle.y, rectangle.width, rectangle.height), render.color)
+
+    def render_circle(self, render: Render, position: Position):
+        center = Vector2(position.x + render.radius, position.y + render.radius)
+        draw_ring(center, render.radius - render.thickness, render.radius, 0, 360, 64, render.color)
 
     def _render_to_screen(self):
         source = Rectangle(0, 0, GAME_WIDTH, -GAME_HEIGHT)

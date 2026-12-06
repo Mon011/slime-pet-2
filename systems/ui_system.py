@@ -29,6 +29,8 @@ class UISystem(System):
             self._scene = GameOverScene()
         if(singleton.state == GameState.WHEEL_RACE):
             self._scene = WheelRaceScene()
+        if(singleton.state == GameState.SLIME_SHOT):
+            self._scene = SlimeShotScene()
             
         self._scene.load()
 

@@ -31,4 +31,5 @@ class EntityGeneratorSystem(System):
             self.minigame.stop()
         self.minigame = minigame_class() if minigame_class is not None else None
         if self.minigame is not None:
+            singleton.state_data.collected_coins = 0
             self.minigame.start()

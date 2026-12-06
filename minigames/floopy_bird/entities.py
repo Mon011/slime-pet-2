@@ -1,6 +1,5 @@
 from pyray import Rectangle
 from components import Render, Position, Hitbox, Movement, Obstacle
-from components.direction import Direction
 from config import GAME_HEIGHT
 from entities import Entity, EntityType
 import texture_resources as tex
@@ -24,6 +23,6 @@ def _create_tube(x: float, y: float, height: float, flipped: bool) -> Entity:
         Render(tex.TUBE, Rectangle(0, 0, TUBE_WIDTH, source_height)),
         Position(x, y),
         Hitbox(Rectangle(0, 0, TUBE_WIDTH, height)),
-        Movement(TUBE_SPEED, Direction.LEFT),
+        Movement(TUBE_SPEED, x=-1),
         Obstacle(is_deadly=True, damage=0),
     )

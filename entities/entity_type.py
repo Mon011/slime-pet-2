@@ -9,3 +9,7 @@ class EntityType(Enum):
     BORDER_RIGHT = 6
     COIN = 7
     HURDLE = 8
+    CIRCLE = 9
+    ENEMY = 10
+    BULLET = 11
+    FRIEND = 12

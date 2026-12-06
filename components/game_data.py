@@ -6,7 +6,9 @@ if TYPE_CHECKING:
 
 class GameData():
     entities: list[Entity]
+    collected_coins: int
 
     def __init__(self, entities):
         self.entities = entities
+        self.collected_coins = 0
         

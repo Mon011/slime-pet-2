@@ -38,4 +38,3 @@ ITEMS = ASSETS / "items"
 
 def item_sprite(sprite_name: str) -> str:
     return str(ITEMS / sprite_name)
-
