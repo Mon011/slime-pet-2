@@ -21,6 +21,7 @@ class Engine:
     background_systems: list
 
     def run(self):
+        set_config_flags(FLAG_WINDOW_HIGHDPI) # This flag fixes resolution scale issue
         init_window(SCREEN_WIDTH, SCREEN_HEIGHT, res.TITLE)
         # set_exit_key(KEY_NULL)
         set_target_fps(TARGET_FPS)
