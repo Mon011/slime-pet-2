@@ -396,3 +396,6 @@ build_files
 raylib-master
 Makefile
 /*.sln
+
+# pyenv
+.python-version
