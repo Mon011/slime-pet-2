@@ -4,6 +4,8 @@ from entities import Entity
 from enum import Enum
 from events import on_event, OnCoinIncreaseEvent
 
+MINIGAME_STATES = (GameState.FLOOPY_BIRD, GameState.WHEEL_RACE, GameState.SLIME_SHOT)
+
 class Minigame(ABC):
     @abstractmethod
     def start(self):
@@ -24,5 +26,8 @@ class Minigame(ABC):
         on_event(OnCoinIncreaseEvent(amount))
 
 def navigate_to(game_state: GameState):
+    from entities import slime_data
+    if slime_data.hunger <= 0 and game_state in MINIGAME_STATES:
+        return
     singleton.state = game_state
 

@@ -1,4 +1,4 @@
-from pyray import Rectangle, ORANGE, BLACK, RED, BLUE
+from pyray import Rectangle, ORANGE, BLACK, RED, GOLD
 from components import Render, Position, Hitbox, Clickable, Movement, Obstacle, Stats, Collectible
 from entities import Entity, EntityType, SLIME_WIDTH, SLIME_HEIGHT
 import texture_resources as tex
@@ -44,7 +44,7 @@ def create_enemy(x: float, y: float, direction_x: float, direction_y: float, spe
 def create_friend_slime(x: float, y: float, direction_x: float, direction_y: float, speed: float, on_collect) -> Entity:
     return Entity(
         EntityType.FRIEND,
-        Render(tex.SLIME_SPRITE, color=BLUE),
+        Render(tex.SLIME_SPRITE, color=GOLD),
         Position(x, y),
         Hitbox(Rectangle(0, 0, SLIME_WIDTH, SLIME_HEIGHT)),
         Movement(speed, x=direction_x, y=direction_y),

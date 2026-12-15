@@ -7,7 +7,7 @@ class SlimeShotScene(Scene):
         pass
 
     def render(self):
-        clear_background(GREEN)
+        clear_background(DARKGREEN)
 
     def unload(self):
         pass
