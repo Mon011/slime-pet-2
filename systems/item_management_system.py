@@ -2,7 +2,16 @@ import threading
 from .system import System
 from config import ITEMS_FILE, CHEST_CAPACITY
 from entities import slime_data, item_catalog, Item
-from events import Event, on_event, on_threaded_event, OnCoinDecreaseEvent, OnHealthChangeEvent, OnHungerChangeEvent, OnMoodChangeEvent
+from events import (
+    Event,
+    on_event,
+    on_threaded_event,
+    OnCoinDecreaseEvent,
+    OnHealthChangeEvent,
+    OnHungerChangeEvent,
+    OnMoodChangeEvent,
+)
+
 
 class ItemManagementSystem(System):
     def load(self):
@@ -16,17 +25,25 @@ class ItemManagementSystem(System):
         pass
 
     def _remove_unknown_items(self):
-        known_items = [item_id for item_id in slime_data.inventory if item_catalog.get(item_id) is not None]
+        known_items = [
+            item_id
+            for item_id in slime_data.inventory
+            if item_catalog.get(item_id) is not None
+        ]
         slime_data.inventory[:] = known_items[:CHEST_CAPACITY]
+
 
 def is_chest_full() -> bool:
     return len(slime_data.inventory) >= CHEST_CAPACITY
 
+
 def can_afford(item: Item) -> bool:
     return slime_data.coins >= item.cost
 
+
 def can_buy(item: Item) -> bool:
     return can_afford(item) and not is_chest_full()
+
 
 class OnItemBuyEvent(Event):
     item: Item
@@ -41,6 +58,7 @@ class OnItemBuyEvent(Event):
             return
         on_event(OnCoinDecreaseEvent(self.item.cost))
         slime_data.inventory.append(self.item.id)
+
 
 class OnItemUseEvent(Event):
     slot_index: int

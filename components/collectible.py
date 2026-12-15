@@ -1,5 +1,6 @@
 from .component import Component
 
+
 class Collectible(Component):
     on_collect: callable
 

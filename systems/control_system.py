@@ -4,6 +4,7 @@ from entities import Entity
 from pyray import *
 from config import GAME_HEIGHT, GAME_SCALE, BORDER_DOWN_MARGIN
 
+
 class ControlSystem(System):
 
     BASE_JUMP_POWER = 350
@@ -35,7 +36,11 @@ class ControlSystem(System):
 
             hitbox = entity.get_component(Hitbox)
             position = entity.get_component(Position)
-            if hitbox is not None and position is not None and hitbox_contains_point(hitbox, position, mouse):
+            if (
+                hitbox is not None
+                and position is not None
+                and hitbox_contains_point(hitbox, position, mouse)
+            ):
                 clickable.on_click()
 
     def _get_game_mouse_position(self) -> Vector2:
@@ -56,23 +61,27 @@ class ControlSystem(System):
                 position.y += movement.speed
             if controllable.left and is_key_down(KEY_A):
                 position.x -= movement.speed
-            if controllable.right and is_key_down(KEY_D) and not self._exceeds_border_down(entity):
+            if (
+                controllable.right
+                and is_key_down(KEY_D)
+                and not self._exceeds_border_down(entity)
+            ):
                 position.x += movement.speed
         if controllable.jump and not controllable.is_falling and is_key_down(KEY_SPACE):
             movement.jump_force = -self.BASE_JUMP_POWER
             controllable.is_falling = True
             trigger_audio(entity, "jump")
 
-        #TODO: Organize jump forces & other variables
+        # TODO: Organize jump forces & other variables
 
         if controllable.jump and controllable.is_falling:
             delta = get_frame_time()
-            position.y += movement.jump_force * delta #TODO: Assign jump force parameter later
+            position.y += (
+                movement.jump_force * delta
+            )  # TODO: Assign jump force parameter later
             movement.jump_force += 600 * delta
         elif not controllable.jump and controllable.is_falling:
-            position.y += 2.5 # TODO: Put to variable
-
-
+            position.y += 2.5  # TODO: Put to variable
 
     def _include_gravity_force(self, entity: Entity, controllable: Controllable):
         if entity.has_component(Gravity):
@@ -82,7 +91,6 @@ class ControlSystem(System):
             else:
                 movement.jump_force = 0
                 controllable.is_falling = False
-                
 
     def _exceeds_border_down(self, entity: Entity) -> bool:
         position = entity.get_component(Position)

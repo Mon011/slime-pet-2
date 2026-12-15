@@ -2,12 +2,13 @@ import math
 from .component import Component
 from pyray import *
 
+
 class Hitbox(Component):
     rectangle: Rectangle
     radius: float
     thickness: float
 
-    def __init__(self, rectangle = None, radius = None, thickness = None):
+    def __init__(self, rectangle=None, radius=None, thickness=None):
         if rectangle is None:
             rectangle = Rectangle(0, 0, radius * 2, radius * 2)
         self.rectangle = rectangle
@@ -22,6 +23,7 @@ class Hitbox(Component):
             return 0
         return max(0, self.radius - self.thickness)
 
+
 def get_hitbox_rectangle(hitbox: Hitbox, position) -> Rectangle:
     return Rectangle(
         position.x + hitbox.rectangle.x,
@@ -30,9 +32,13 @@ def get_hitbox_rectangle(hitbox: Hitbox, position) -> Rectangle:
         hitbox.rectangle.height,
     )
 
+
 def get_hitbox_center(hitbox: Hitbox, position) -> Vector2:
     rectangle = get_hitbox_rectangle(hitbox, position)
-    return Vector2(rectangle.x + rectangle.width / 2, rectangle.y + rectangle.height / 2)
+    return Vector2(
+        rectangle.x + rectangle.width / 2, rectangle.y + rectangle.height / 2
+    )
+
 
 def hitbox_contains_point(hitbox: Hitbox, position, point: Vector2) -> bool:
     if not hitbox.is_circle():
@@ -42,16 +48,29 @@ def hitbox_contains_point(hitbox: Hitbox, position, point: Vector2) -> bool:
     distance = math.hypot(point.x - center.x, point.y - center.y)
     return hitbox.inner_radius() <= distance <= hitbox.radius
 
-def hitboxes_collide(hitbox_a: Hitbox, position_a, hitbox_b: Hitbox, position_b) -> bool:
+
+def hitboxes_collide(
+    hitbox_a: Hitbox, position_a, hitbox_b: Hitbox, position_b
+) -> bool:
     if hitbox_a.is_circle() and hitbox_b.is_circle():
         return _circles_collide(hitbox_a, position_a, hitbox_b, position_b)
     if hitbox_a.is_circle():
-        return _circle_collides_rectangle(hitbox_a, position_a, get_hitbox_rectangle(hitbox_b, position_b))
+        return _circle_collides_rectangle(
+            hitbox_a, position_a, get_hitbox_rectangle(hitbox_b, position_b)
+        )
     if hitbox_b.is_circle():
-        return _circle_collides_rectangle(hitbox_b, position_b, get_hitbox_rectangle(hitbox_a, position_a))
-    return check_collision_recs(get_hitbox_rectangle(hitbox_a, position_a), get_hitbox_rectangle(hitbox_b, position_b))
+        return _circle_collides_rectangle(
+            hitbox_b, position_b, get_hitbox_rectangle(hitbox_a, position_a)
+        )
+    return check_collision_recs(
+        get_hitbox_rectangle(hitbox_a, position_a),
+        get_hitbox_rectangle(hitbox_b, position_b),
+    )
 
-def _circles_collide(hitbox_a: Hitbox, position_a, hitbox_b: Hitbox, position_b) -> bool:
+
+def _circles_collide(
+    hitbox_a: Hitbox, position_a, hitbox_b: Hitbox, position_b
+) -> bool:
     center_a = get_hitbox_center(hitbox_a, position_a)
     center_b = get_hitbox_center(hitbox_b, position_b)
     distance = math.hypot(center_a.x - center_b.x, center_a.y - center_b.y)
@@ -62,6 +81,7 @@ def _circles_collide(hitbox_a: Hitbox, position_a, hitbox_b: Hitbox, position_b)
     if distance + hitbox_a.radius < hitbox_b.inner_radius():
         return False
     return True
+
 
 def _circle_collides_rectangle(hitbox: Hitbox, position, rectangle: Rectangle) -> bool:
     center = get_hitbox_center(hitbox, position)

@@ -4,29 +4,34 @@ from entities import slime_data, Mood
 from components import singleton, GameState
 from config import MAX_HEALTHPOINTS, MAX_HUNGER
 
+
 def on_threaded_event(function) -> threading.Thread:
     def wrapper(*args, **kwargs) -> threading.Thread:
-        thread = threading.Thread(target = function, args = args, kwargs = kwargs) 
+        thread = threading.Thread(target=function, args=args, kwargs=kwargs)
         thread.start()
         return thread
+
     return wrapper
+
 
 class Event:
 
     @on_threaded_event
     def on_trigger(self) -> threading.Thread:
-        pass 
+        pass
+
 
 class OnCoinIncreaseEvent(Event):
     coin_amount: int
 
     def __init__(self, coin_amount):
         self.coin_amount = coin_amount
-        super().__init__() 
+        super().__init__()
 
     @on_threaded_event
     def on_trigger(self) -> threading.Thread:
-        slime_data.coins += self.coin_amount 
+        slime_data.coins += self.coin_amount
+
 
 class OnCoinDecreaseEvent(Event):
     coin_amount: int
@@ -40,7 +45,7 @@ class OnCoinDecreaseEvent(Event):
         if slime_data.coins < self.coin_amount:
             raise CoinAmountException()
         else:
-            slime_data.coins -= self.coin_amount    
+            slime_data.coins -= self.coin_amount
 
 
 class OnHungerDecreaseEvent(Event):
@@ -54,15 +59,18 @@ class OnHungerDecreaseEvent(Event):
     def on_trigger(self) -> threading.Thread:
         slime_data.hunger -= self.decrease_hunger_amount
 
+
 class OnExitEvent(Event):
     @on_threaded_event
     def on_trigger(self) -> threading.Thread:
         singleton.exit_requested = True
 
+
 class OnGameOverEvent(Event):
     @on_threaded_event
     def on_trigger(self) -> threading.Thread:
         singleton.state = GameState.GAME_OVER
+
 
 class OnHealthChangeEvent(Event):
     amount: int
@@ -73,7 +81,10 @@ class OnHealthChangeEvent(Event):
 
     @on_threaded_event
     def on_trigger(self) -> threading.Thread:
-        slime_data.healthpoints = max(0, min(slime_data.healthpoints + self.amount, MAX_HEALTHPOINTS))
+        slime_data.healthpoints = max(
+            0, min(slime_data.healthpoints + self.amount, MAX_HEALTHPOINTS)
+        )
+
 
 class OnHungerChangeEvent(Event):
     amount: int
@@ -86,6 +97,7 @@ class OnHungerChangeEvent(Event):
     def on_trigger(self) -> threading.Thread:
         slime_data.hunger = max(0, min(slime_data.hunger + self.amount, MAX_HUNGER))
 
+
 class OnMoodChangeEvent(Event):
     new_mood: str
 
@@ -96,6 +108,7 @@ class OnMoodChangeEvent(Event):
     @on_threaded_event
     def on_trigger(self) -> threading.Thread:
         slime_data.mood = Mood[self.new_mood].value
+
 
 def on_event(event: Event):
     thread = event.on_trigger()

@@ -5,6 +5,7 @@ import ui_components.buttons as button
 from components import singleton, GameState
 from config import *
 
+
 class FloopyBirdScene(Scene):
     slime_sprite_image: Image
     slime_sprite: Texture2D

@@ -5,15 +5,21 @@ from entities import slime_data
 from events import on_event, OnHealthChangeEvent, OnHungerChangeEvent
 from minigames import MINIGAMES
 from config import (
-    MINIGAME_SECONDS_PER_HUNGER, HUNGER_LOSS_PER_INTERVAL,
-    GAME_OVER_HEALTH_LOSS, HUNGRY_GAME_OVER_HEALTH_LOSS, HUNGRY_THRESHOLD,
+    MINIGAME_SECONDS_PER_HUNGER,
+    HUNGER_LOSS_PER_INTERVAL,
+    GAME_OVER_HEALTH_LOSS,
+    HUNGRY_GAME_OVER_HEALTH_LOSS,
+    HUNGRY_THRESHOLD,
 )
+
 
 def is_hungry() -> bool:
     return slime_data.hunger < HUNGRY_THRESHOLD
 
+
 def is_starving() -> bool:
     return slime_data.hunger <= 0
+
 
 class SurvivalSystem(System):
     def __init__(self):
@@ -49,7 +55,9 @@ class SurvivalSystem(System):
 
     def _on_state_changed(self, old: GameState, new: GameState):
         if new == GameState.GAME_OVER and old in MINIGAMES:
-            loss = HUNGRY_GAME_OVER_HEALTH_LOSS if is_hungry() else GAME_OVER_HEALTH_LOSS
+            loss = (
+                HUNGRY_GAME_OVER_HEALTH_LOSS if is_hungry() else GAME_OVER_HEALTH_LOSS
+            )
             on_event(OnHealthChangeEvent(-loss))
 
         if new not in MINIGAMES and new != GameState.GAME_OVER:

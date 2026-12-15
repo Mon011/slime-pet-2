@@ -2,6 +2,7 @@ from __future__ import annotations
 import json
 from .mood import Mood
 
+
 class Item:
     id: int
     name: str
@@ -13,7 +14,18 @@ class Item:
     sprite_name: str
     cost: int
 
-    def __init__(self, id: int, name: str, description: str, healthpoints: int, hunger: int, mood_change: bool, new_mood: str, sprite_name: str, cost: int):
+    def __init__(
+        self,
+        id: int,
+        name: str,
+        description: str,
+        healthpoints: int,
+        hunger: int,
+        mood_change: bool,
+        new_mood: str,
+        sprite_name: str,
+        cost: int,
+    ):
         self.id = id
         self.name = name
         self.description = description
@@ -27,18 +39,18 @@ class Item:
     @staticmethod
     def deserialize(data: dict) -> Item:
         item = Item(
-            id = data["id"],
-            name = data["name"],
-            description = data["description"],
-            healthpoints = data["healthpoints"],
-            hunger = data["hunger"],
-            mood_change = data["mood_change"],
-            new_mood = data["new_mood"],
-            sprite_name = data["sprite_name"],
-            cost = data["cost"],
+            id=data["id"],
+            name=data["name"],
+            description=data["description"],
+            healthpoints=data["healthpoints"],
+            hunger=data["hunger"],
+            mood_change=data["mood_change"],
+            new_mood=data["new_mood"],
+            sprite_name=data["sprite_name"],
+            cost=data["cost"],
         )
         if item.mood_change:
-            Mood[item.new_mood]  
+            Mood[item.new_mood]
         return item
 
     def effects_description(self) -> str:
@@ -50,6 +62,7 @@ class Item:
         if self.mood_change:
             effects.append("mood: " + self.new_mood.capitalize())
         return ", ".join(effects) if effects else "No effect"
+
 
 class ItemCatalog:
     items: list[Item]
@@ -67,4 +80,5 @@ class ItemCatalog:
                 return item
         return None
 
-item_catalog = ItemCatalog() #TODO: Change to database-like structure
+
+item_catalog = ItemCatalog()  # TODO: Change to database-like structure

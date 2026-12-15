@@ -1,5 +1,6 @@
 from .component import Component
 
+
 class Obstacle(Component):
     is_deadly: bool
     damage: int

@@ -1,5 +1,6 @@
 from pyray import *
 
+
 class TextInput:
     CURSOR_BLINK_SECONDS = 0.5
     PADDING = 12
@@ -13,14 +14,27 @@ class TextInput:
         self.max_length = max_length
         self.active = active
 
-    def render(self, x: int, y: int, width: int, height: int, font_size: int, fill_color: Color, border_color: Color, text_color: Color, line_thick: int = 2):
+    def render(
+        self,
+        x: int,
+        y: int,
+        width: int,
+        height: int,
+        font_size: int,
+        fill_color: Color,
+        border_color: Color,
+        text_color: Color,
+        line_thick: int = 2,
+    ):
         rectangle = Rectangle(x, y, width, height)
         self._update_focus(rectangle)
         if self.active:
             self._read_keyboard()
 
         draw_rectangle_rec(rectangle, fill_color)
-        draw_rectangle_lines_ex(rectangle, line_thick if not self.active else line_thick * 2, border_color)
+        draw_rectangle_lines_ex(
+            rectangle, line_thick if not self.active else line_thick * 2, border_color
+        )
 
         text_x = x + self.PADDING
         text_y = int(y + (height - font_size) / 2)

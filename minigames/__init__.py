@@ -9,4 +9,3 @@ MINIGAMES = {
     GameState.WHEEL_RACE: WheelRace,
     GameState.SLIME_SHOT: SlimeShot,
 }
-

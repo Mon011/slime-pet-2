@@ -2,6 +2,7 @@ from components import *
 from minigames import Minigame, MINIGAMES
 from .system import System
 
+
 class EntityGeneratorSystem(System):
     minigame: Minigame
 

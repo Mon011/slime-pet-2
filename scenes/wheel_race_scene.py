@@ -1,6 +1,7 @@
 from pyray import *
 from .scene import Scene
 
+
 class WheelRaceScene(Scene):
 
     def load(self):

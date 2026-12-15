@@ -3,6 +3,7 @@ from components import *
 from config import GAME_WIDTH, GAME_HEIGHT, GAME_SCALE
 from pyray import *
 
+
 class RenderSystem(System):
     textures: dict
     target: RenderTexture
@@ -55,7 +56,12 @@ class RenderSystem(System):
             elapsed = get_time() - render.animation_start_time
             current_frame = int(elapsed * render.animation_speed) % render.frames
             frame_width = texture.width / render.frames
-            source = Rectangle(current_frame * texture.width / render.frames, 0, frame_width, texture.height)
+            source = Rectangle(
+                current_frame * texture.width / render.frames,
+                0,
+                frame_width,
+                texture.height,
+            )
         else:
             source = render.source_rectangle
             if source is None:
@@ -65,10 +71,19 @@ class RenderSystem(System):
         height = abs(source.height) * render.scale
 
         origin = Vector2(width / 2, height / 2)
-        destination = Rectangle(position.x + origin.x, position.y + origin.y, width, height)
+        destination = Rectangle(
+            position.x + origin.x, position.y + origin.y, width, height
+        )
 
-        draw_texture_pro(texture, source, destination, origin, render.rotation, render.color if render.color is not None else WHITE)
-        
+        draw_texture_pro(
+            texture,
+            source,
+            destination,
+            origin,
+            render.rotation,
+            render.color if render.color is not None else WHITE,
+        )
+
     def _is_animation_finished(self, render: Render) -> bool:
         if render.on_animation_end is None:
             return False
@@ -77,16 +92,34 @@ class RenderSystem(System):
 
     def render_rectangle(self, render: Render, position: Position):
         rectangle = render.source_rectangle
-        draw_rectangle_rec(Rectangle(position.x + rectangle.x, position.y + rectangle.y, rectangle.width, rectangle.height), render.color)
+        draw_rectangle_rec(
+            Rectangle(
+                position.x + rectangle.x,
+                position.y + rectangle.y,
+                rectangle.width,
+                rectangle.height,
+            ),
+            render.color,
+        )
 
     def render_circle(self, render: Render, position: Position):
         center = Vector2(position.x + render.radius, position.y + render.radius)
-        draw_ring(center, render.radius - render.thickness, render.radius, 0, 360, 64, render.color)
+        draw_ring(
+            center,
+            render.radius - render.thickness,
+            render.radius,
+            0,
+            360,
+            64,
+            render.color,
+        )
 
     def _render_to_screen(self):
         source = Rectangle(0, 0, GAME_WIDTH, -GAME_HEIGHT)
         destination = Rectangle(0, 0, GAME_WIDTH * GAME_SCALE, GAME_HEIGHT * GAME_SCALE)
-        draw_texture_pro(self.target.texture, source, destination, Vector2(0, 0), 0, WHITE)
+        draw_texture_pro(
+            self.target.texture, source, destination, Vector2(0, 0), 0, WHITE
+        )
 
     def get_texture(self, path: str) -> Texture:
         if path not in self.textures:

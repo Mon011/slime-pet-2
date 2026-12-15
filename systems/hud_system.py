@@ -7,6 +7,7 @@ from pyray import *
 import ui_components.bars as bar
 import texture_resources as tex
 
+
 class HudSystem(System):
     STATUS_BAR_STATES = (GameState.PARK, GameState.TOWN)
 
@@ -34,7 +35,12 @@ class HudSystem(System):
             self._draw_coin_counter()
 
     def unload(self):
-        for texture in [self.money_bar_texture, self.health_bar_logo, self.hunger_bar_logo, self.progress_bar_texture]:
+        for texture in [
+            self.money_bar_texture,
+            self.health_bar_logo,
+            self.hunger_bar_logo,
+            self.progress_bar_texture,
+        ]:
             if texture is not None:
                 unload_texture(texture)
         self.money_bar_texture = None
@@ -44,9 +50,31 @@ class HudSystem(System):
 
     def _draw_status_bars(self):
         x = int(SCREEN_WIDTH * 0.65)
-        bar.progress_bar(self.progress_bar_texture, self.health_bar_logo, x, int(SCREEN_HEIGHT * 0.05), slime_data.healthpoints, MAX_HEALTHPOINTS, RED)
-        bar.progress_bar(self.progress_bar_texture, self.hunger_bar_logo, x, int(SCREEN_HEIGHT * 0.13), slime_data.hunger, MAX_HUNGER, RED)
+        bar.progress_bar(
+            self.progress_bar_texture,
+            self.health_bar_logo,
+            x,
+            int(SCREEN_HEIGHT * 0.05),
+            slime_data.healthpoints,
+            MAX_HEALTHPOINTS,
+            RED,
+        )
+        bar.progress_bar(
+            self.progress_bar_texture,
+            self.hunger_bar_logo,
+            x,
+            int(SCREEN_HEIGHT * 0.13),
+            slime_data.hunger,
+            MAX_HUNGER,
+            RED,
+        )
 
     def _draw_coin_counter(self):
         coins = str(singleton.state_data.collected_coins)
-        bar.value_bar(self.money_bar_texture, coins, int(SCREEN_WIDTH * 0.82), int(SCREEN_HEIGHT * 0.05), self.money_bar_texture.width * 3 // 2)
+        bar.value_bar(
+            self.money_bar_texture,
+            coins,
+            int(SCREEN_WIDTH * 0.82),
+            int(SCREEN_HEIGHT * 0.05),
+            self.money_bar_texture.width * 3 // 2,
+        )

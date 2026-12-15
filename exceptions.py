@@ -1,2 +1,2 @@
 class CoinAmountException(Exception):
-    pass 
+    pass

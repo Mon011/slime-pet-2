@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 
+
 class System(ABC):
 
     @abstractmethod
@@ -8,7 +9,7 @@ class System(ABC):
 
     @abstractmethod
     def update(self):
-        pass    
+        pass
 
     @abstractmethod
     def unload(self):

@@ -5,6 +5,7 @@ from components import singleton
 from entities import slime_data
 from datetime import datetime, timedelta
 
+
 class GameSaveSystem(System):
     AUTOSAVE_INTERVAL = timedelta(minutes=5)
 
@@ -19,7 +20,6 @@ class GameSaveSystem(System):
         except:
             singleton.initial_game = True
 
-
     def update(self):
         if datetime.now() - slime_data.last_sync_datetime >= self.AUTOSAVE_INTERVAL:
             self._save_game()
@@ -32,5 +32,3 @@ class GameSaveSystem(System):
 
         with open(GAME_SAVE_FILE, "w") as file:
             json.dump(slime_data.serialize(), file, indent=4)
-
-

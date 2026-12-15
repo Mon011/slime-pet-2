@@ -1,17 +1,19 @@
 import typing
 from .mood import Mood
 from pyray import *
+
 # from pathlib import Path
 import random
 from datetime import datetime
 import json
 from config import CHEST_CAPACITY
 
+
 class SlimeData:
     name: str
     healthpoints: int
     hunger: int
-    coins: int 
+    coins: int
     mood: Mood
     last_sync_datetime: datetime
     inventory: list[int]

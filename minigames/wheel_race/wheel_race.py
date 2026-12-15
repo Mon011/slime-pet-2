@@ -1,10 +1,27 @@
 import random
 from components import singleton, Position, Movement, Hitbox
 from config import GAME_WIDTH, GAME_HEIGHT
-from entities import Entity, EntityType, create_slime, create_border_up, create_border_down, create_coin, SLIME_HEIGHT, COIN_WIDTH, COIN_HEIGHT
+from entities import (
+    Entity,
+    EntityType,
+    create_slime,
+    create_border_up,
+    create_border_down,
+    create_coin,
+    SLIME_HEIGHT,
+    COIN_WIDTH,
+    COIN_HEIGHT,
+)
 from minigames.minigame import Minigame
-from .entities import create_hurdle, create_wheelchair_slime, create_ground_border_down, HURDLE_WIDTH, GROUND_HEIGHT
+from .entities import (
+    create_hurdle,
+    create_wheelchair_slime,
+    create_ground_border_down,
+    HURDLE_WIDTH,
+    GROUND_HEIGHT,
+)
 from random import randint
+
 
 class WheelRace(Minigame):
 
@@ -23,11 +40,18 @@ class WheelRace(Minigame):
 
     def _generate_hurdles(self):
         hurdles = self._get_hurdles()
-        last_x = max((h.get_component(Position).x for h in hurdles), default=GAME_WIDTH - 100)
+        last_x = max(
+            (h.get_component(Position).x for h in hurdles), default=GAME_WIDTH - 100
+        )
 
         while len(hurdles) + 1 <= self.MAX_HURDLE:
-            last_x += randint(250, 500) 
-            hurdle = create_hurdle(last_x, GAME_HEIGHT - GROUND_HEIGHT - self.HURDLE_HEIGHT, self.HURDLE_HEIGHT, 5)
+            last_x += randint(250, 500)
+            hurdle = create_hurdle(
+                last_x,
+                GAME_HEIGHT - GROUND_HEIGHT - self.HURDLE_HEIGHT,
+                self.HURDLE_HEIGHT,
+                5,
+            )
             self.add_entity(hurdle)
             hurdles.append(hurdle)
             self.add_entity(self._generate_coin(last_x, self.HURDLE_HEIGHT))
@@ -46,7 +70,12 @@ class WheelRace(Minigame):
 
     def _generate_coin(self, hurdle_x: float, gap_y: float) -> Entity:
         x = hurdle_x + (HURDLE_WIDTH - COIN_WIDTH) / 2
-        return create_coin(x, GAME_HEIGHT - GROUND_HEIGHT - self.HURDLE_HEIGHT * 4, self._collect_coin, Movement(5, x=-1))
+        return create_coin(
+            x,
+            GAME_HEIGHT - GROUND_HEIGHT - self.HURDLE_HEIGHT * 4,
+            self._collect_coin,
+            Movement(5, x=-1),
+        )
 
     def _collect_coin(self):
         self.collect_coins(self.COIN_GRANT_VALUE)

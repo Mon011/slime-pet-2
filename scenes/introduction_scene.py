@@ -8,6 +8,7 @@ from entities import slime_data
 from entities.mood import Mood
 import texture_resources as tex
 
+
 class IntroductionScene(Scene):
     MAX_NAME_LENGTH = 10
 
@@ -39,24 +40,59 @@ class IntroductionScene(Scene):
         sprite_width = self.slime_sprite.width * Scale.QUADRUPLED
         sprite_height = self.slime_sprite.height * Scale.QUADRUPLED
         sprite_y = 150
-        draw_texture_ex(self.slime_sprite, [(SCREEN_WIDTH - sprite_width) // 2, sprite_y], 0, Scale.QUADRUPLED, WHITE)
+        draw_texture_ex(
+            self.slime_sprite,
+            [(SCREEN_WIDTH - sprite_width) // 2, sprite_y],
+            0,
+            Scale.QUADRUPLED,
+            WHITE,
+        )
 
         mood = Mood(slime_data.mood).name.capitalize()
-        draw_centered_text("Mood: " + mood, sprite_y + sprite_height + 25, self.MOOD_FONT_SIZE, WHITE)
+        draw_centered_text(
+            "Mood: " + mood, sprite_y + sprite_height + 25, self.MOOD_FONT_SIZE, WHITE
+        )
 
         draw_centered_text("Name your slime:", 360, self.LABEL_FONT_SIZE, BLACK)
         input_x = (SCREEN_WIDTH - self.INPUT_WIDTH) // 2
         input_y = 400
-        self.name_input.render(input_x, input_y, self.INPUT_WIDTH, self.INPUT_HEIGHT, self.INPUT_FONT_SIZE, RAYWHITE, BLACK, BLACK)
+        self.name_input.render(
+            input_x,
+            input_y,
+            self.INPUT_WIDTH,
+            self.INPUT_HEIGHT,
+            self.INPUT_FONT_SIZE,
+            RAYWHITE,
+            BLACK,
+            BLACK,
+        )
 
         counter = f"{len(self.name_input.text)}/{self.MAX_NAME_LENGTH}"
-        draw_text(counter, input_x + self.INPUT_WIDTH - measure_text(counter, self.COUNTER_FONT_SIZE), input_y + self.INPUT_HEIGHT + 8, self.COUNTER_FONT_SIZE, BLACK)
+        draw_text(
+            counter,
+            input_x + self.INPUT_WIDTH - measure_text(counter, self.COUNTER_FONT_SIZE),
+            input_y + self.INPUT_HEIGHT + 8,
+            self.COUNTER_FONT_SIZE,
+            BLACK,
+        )
 
         name_written = self._get_name() != ""
         if name_written and is_key_pressed(KEY_ENTER):
             self._confirm_name()
 
-        button.standard_button((SCREEN_WIDTH - self.BUTTON_WIDTH) // 2, 540, self.BUTTON_WIDTH, self.BUTTON_HEIGHT, 2, GRAY, BLACK, "NEXT", get_font_default(), self._confirm_name, enabled = name_written)
+        button.standard_button(
+            (SCREEN_WIDTH - self.BUTTON_WIDTH) // 2,
+            540,
+            self.BUTTON_WIDTH,
+            self.BUTTON_HEIGHT,
+            2,
+            GRAY,
+            BLACK,
+            "NEXT",
+            get_font_default(),
+            self._confirm_name,
+            enabled=name_written,
+        )
 
     def unload(self):
         unload_texture(self.slime_sprite)
@@ -68,8 +104,12 @@ class IntroductionScene(Scene):
         slime_data.name = self._get_name()
         navigate_to_park()
 
+
 def draw_centered_text(text: str, y: int, font_size: int, color: Color):
-    draw_text(text, (SCREEN_WIDTH - measure_text(text, font_size)) // 2, y, font_size, color)
+    draw_text(
+        text, (SCREEN_WIDTH - measure_text(text, font_size)) // 2, y, font_size, color
+    )
+
 
 def navigate_to_park():
     singleton.state = GameState.PARK

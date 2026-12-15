@@ -4,6 +4,7 @@ from pyray import *
 from components import Collectible
 import texture_resources as tex
 
+
 class AudioSystem(System):
     STATE_MUSIC = {
         GameState.MENU: tex.MAIN_OST_AUDIO,

@@ -1,9 +1,20 @@
 import random
 from components import singleton, Position, Movement, Hitbox
 from config import GAME_WIDTH, GAME_HEIGHT
-from entities import Entity, EntityType, create_slime, create_border_up, create_border_down, create_coin, SLIME_HEIGHT, COIN_WIDTH, COIN_HEIGHT
+from entities import (
+    Entity,
+    EntityType,
+    create_slime,
+    create_border_up,
+    create_border_down,
+    create_coin,
+    SLIME_HEIGHT,
+    COIN_WIDTH,
+    COIN_HEIGHT,
+)
 from minigames.minigame import Minigame
 from .entities import create_tubes, TUBE_WIDTH, TUBE_SPEED
+
 
 class FloopyBird(Minigame):
     TUBE_GAP = 120
@@ -17,7 +28,9 @@ class FloopyBird(Minigame):
     COIN_GRANT_VALUE = 1
 
     def start(self):
-        self.add_entity(create_slime(GAME_WIDTH * 0.2, (GAME_HEIGHT - SLIME_HEIGHT) / 2))
+        self.add_entity(
+            create_slime(GAME_WIDTH * 0.2, (GAME_HEIGHT - SLIME_HEIGHT) / 2)
+        )
         self.add_entity(create_border_up(is_deadly=True))
         self.add_entity(create_border_down(is_deadly=True))
 
@@ -38,19 +51,30 @@ class FloopyBird(Minigame):
         return singleton.state_data.collected_coins // self.COINS_PER_STEP
 
     def _get_tube_gap(self) -> int:
-        return max(self.MIN_TUBE_GAP, self.TUBE_GAP - self._get_difficulty_steps() * self.TUBE_GAP_STEP)
+        return max(
+            self.MIN_TUBE_GAP,
+            self.TUBE_GAP - self._get_difficulty_steps() * self.TUBE_GAP_STEP,
+        )
 
     def _get_tube_spacing(self) -> int:
-        return max(self.MIN_TUBE_SPACING, self.TUBE_SPACING - self._get_difficulty_steps() * self.TUBE_SPACING_STEP)
+        return max(
+            self.MIN_TUBE_SPACING,
+            self.TUBE_SPACING - self._get_difficulty_steps() * self.TUBE_SPACING_STEP,
+        )
 
     def _generate_tubes(self):
         tubes = self._get_tubes()
-        last_x = max((t.get_component(Position).x for t in tubes), default=GAME_WIDTH - self.TUBE_SPACING)
+        last_x = max(
+            (t.get_component(Position).x for t in tubes),
+            default=GAME_WIDTH - self.TUBE_SPACING,
+        )
 
         while last_x + self._get_tube_spacing() <= GAME_WIDTH + self.TUBE_SPACING:
             tube_gap = self._get_tube_gap()
             last_x += self._get_tube_spacing()
-            gap_y = random.randint(self.TUBE_MIN_HEIGHT, GAME_HEIGHT - self.TUBE_MIN_HEIGHT - tube_gap)
+            gap_y = random.randint(
+                self.TUBE_MIN_HEIGHT, GAME_HEIGHT - self.TUBE_MIN_HEIGHT - tube_gap
+            )
             for tube in create_tubes(last_x, gap_y, tube_gap):
                 self.add_entity(tube)
             self.add_entity(self._generate_coin(last_x, gap_y, tube_gap))

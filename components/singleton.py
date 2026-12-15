@@ -2,6 +2,7 @@ import typing
 from .game_state import GameState
 from .game_data import GameData
 
+
 class Singleton:
     initial_game: bool
     previous_state: GameState
@@ -24,5 +25,6 @@ class Singleton:
         if new_state != self._state:
             self.previous_state = self._state
             self._state = new_state
+
 
 singleton = Singleton()

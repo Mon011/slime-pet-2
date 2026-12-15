@@ -11,10 +11,11 @@ import ui_components.bars as bar
 import ui_components.items as items_ui
 import texture_resources as tex
 
+
 class ShopScene(Scene):
     SLOT_COUNT = 8
     SLOT_COLUMNS = 4
-    
+
     BACKGROUND_SCALE = Scale.QUADRUPLED
     SLOT_X = 116
     SLOT_Y = [60, 99]
@@ -30,7 +31,7 @@ class ShopScene(Scene):
 
     INFO_PANEL = Rectangle(40, 572, 940, 128)
     INFO_PADDING = 16
-    
+
     MESSAGE_SECONDS = 2.0
 
     background: Texture2D
@@ -47,14 +48,16 @@ class ShopScene(Scene):
         self.map_button = load_texture(tex.MAP_BUTTON)
         self.money_bar_texture = load_texture(tex.MONEY_BAR)
         self.coin_texture = load_texture(tex.COIN)
-        self.shop_items = item_catalog.items[:self.SLOT_COUNT]
+        self.shop_items = item_catalog.items[: self.SLOT_COUNT]
         self.item_textures = items_ui.load_item_textures(self.shop_items)
         self.message = ""
         self.message_until = 0.0
 
     def render(self):
         clear_background(WHITE)
-        draw_texture_ex(self.background, [0, 0], 0, self.BACKGROUND_SCALE, WHITE) #TODO: Change background with proper scaling
+        draw_texture_ex(
+            self.background, [0, 0], 0, self.BACKGROUND_SCALE, WHITE
+        )  # TODO: Change background with proper scaling
 
         hovered_item = None
         for index, item in enumerate(self.shop_items):
@@ -71,8 +74,19 @@ class ShopScene(Scene):
         elif get_time() < self.message_until:
             self._draw_message()
 
-        button.multiple_state_button(self.map_button, *alignment.bottom_right_corner(self.map_button, Scale.DOUBLED), Scale.DOUBLED, navigate_to_map)
-        bar.value_bar(self.money_bar_texture, str(slime_data.coins), int(SCREEN_WIDTH * 0.82), int(SCREEN_HEIGHT * 0.05), self.money_bar_texture.width * 3 // 2)
+        button.multiple_state_button(
+            self.map_button,
+            *alignment.bottom_right_corner(self.map_button, Scale.DOUBLED),
+            Scale.DOUBLED,
+            navigate_to_map,
+        )
+        bar.value_bar(
+            self.money_bar_texture,
+            str(slime_data.coins),
+            int(SCREEN_WIDTH * 0.82),
+            int(SCREEN_HEIGHT * 0.05),
+            self.money_bar_texture.width * 3 // 2,
+        )
 
     def unload(self):
         unload_texture(self.background)
@@ -104,7 +118,13 @@ class ShopScene(Scene):
         cost_y = int(item_y + texture.height * self.ITEM_SCALE + 4)
         draw_texture_ex(self.coin_texture, [cost_x, cost_y], 0, self.COIN_SCALE, WHITE)
         cost_color = WHITE if can_afford(item) else RED
-        draw_text(cost, cost_x + coin_size + 6, cost_y + (coin_size - self.COST_FONT_SIZE) // 2, self.COST_FONT_SIZE, cost_color)
+        draw_text(
+            cost,
+            cost_x + coin_size + 6,
+            cost_y + (coin_size - self.COST_FONT_SIZE) // 2,
+            self.COST_FONT_SIZE,
+            cost_color,
+        )
 
     def _draw_item_info(self, item: Item):
         if not can_afford(item):
@@ -112,20 +132,31 @@ class ShopScene(Scene):
         elif is_chest_full():
             status = (f"Your chest is full ({CHEST_CAPACITY}/{CHEST_CAPACITY})", RED)
         else:
-            status = (f"Click to buy  -  in chest: {len(slime_data.inventory)}/{CHEST_CAPACITY}", GREEN)
+            status = (
+                f"Click to buy  -  in chest: {len(slime_data.inventory)}/{CHEST_CAPACITY}",
+                GREEN,
+            )
 
         items_ui.draw_panel(self.INFO_PANEL)
-        items_ui.draw_text_lines([
-            (f"{item.name}  -  {item.cost} coins", 28, GOLD),
-            (item.description, 20, WHITE),
-            ("Effects: " + item.effects_description(), 20, SKYBLUE),
-            (status[0], 20, status[1]),
-        ], int(self.INFO_PANEL.x + self.INFO_PADDING), int(self.INFO_PANEL.y + self.INFO_PADDING - 4), 6)
+        items_ui.draw_text_lines(
+            [
+                (f"{item.name}  -  {item.cost} coins", 28, GOLD),
+                (item.description, 20, WHITE),
+                ("Effects: " + item.effects_description(), 20, SKYBLUE),
+                (status[0], 20, status[1]),
+            ],
+            int(self.INFO_PANEL.x + self.INFO_PADDING),
+            int(self.INFO_PANEL.y + self.INFO_PADDING - 4),
+            6,
+        )
 
     def _draw_message(self):
         items_ui.draw_panel(self.INFO_PANEL)
         font_size = 28
-        x = int(self.INFO_PANEL.x + (self.INFO_PANEL.width - measure_text(self.message, font_size)) / 2)
+        x = int(
+            self.INFO_PANEL.x
+            + (self.INFO_PANEL.width - measure_text(self.message, font_size)) / 2
+        )
         y = int(self.INFO_PANEL.y + (self.INFO_PANEL.height - font_size) / 2)
         draw_text(self.message, x, y, font_size, WHITE)
 
@@ -138,6 +169,7 @@ class ShopScene(Scene):
     def _show_message(self, message: str):
         self.message = message
         self.message_until = get_time() + self.MESSAGE_SECONDS
+
 
 def navigate_to_map():
     singleton.state = GameState.MAP

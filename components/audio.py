@@ -1,6 +1,7 @@
 from .component import Component
 from pathlib import Path
 
+
 class Audio(Component):
     filename: str
     trigger: str
@@ -13,6 +14,7 @@ class Audio(Component):
 
     def play(self):
         self.should_play = True
+
 
 def trigger_audio(entity, trigger: str):
     for audio in entity.get_components(Audio):

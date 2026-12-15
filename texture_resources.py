@@ -28,8 +28,12 @@ SHOP_MAP_BUTTON = str(ASSETS / "buttons" / "shop-map-button.png")
 TOWN_BUTTON = str(ASSETS / "buttons" / "town-button.png")
 
 SLIME_SPRITE = str(ASSETS / "entities" / "slime" / "static" / "sprite-main.png")
-SLIME_ANIMATION = str(ASSETS / "entities" / "slime" / "animations" / "slime-pet-anim-1.png")
-SLIME_WHEELCHAIR_ANIMATION = str(ASSETS / "entities" / "slime" / "animations" / "slime-wheelchair.png")
+SLIME_ANIMATION = str(
+    ASSETS / "entities" / "slime" / "animations" / "slime-pet-anim-1.png"
+)
+SLIME_WHEELCHAIR_ANIMATION = str(
+    ASSETS / "entities" / "slime" / "animations" / "slime-wheelchair.png"
+)
 
 TUBE = str(ASSETS / "entities" / "tube" / "tube.png")
 
@@ -38,8 +42,10 @@ CHEST = str(ASSETS / "entities" / "chest.png")
 
 ITEMS = ASSETS / "items"
 
+
 def item_sprite(sprite_name: str) -> str:
     return str(ITEMS / sprite_name)
+
 
 ### AUDIO ###
 

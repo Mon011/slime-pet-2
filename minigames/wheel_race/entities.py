@@ -1,10 +1,21 @@
 from pyray import Rectangle, GREEN
-from components import Render, Position, Hitbox, Movement, Obstacle, Gravity, Controllable, Ground, Audio
+from components import (
+    Render,
+    Position,
+    Hitbox,
+    Movement,
+    Obstacle,
+    Gravity,
+    Controllable,
+    Ground,
+    Audio,
+)
 from config import GAME_WIDTH, GAME_HEIGHT
 from entities import Entity, EntityType
 import texture_resources as tex
 
 HURDLE_WIDTH = 10
+
 
 def create_hurdle(x: float, y: float, height: float, speed: float) -> Entity:
     source_height = height
@@ -18,9 +29,11 @@ def create_hurdle(x: float, y: float, height: float, speed: float) -> Entity:
         Obstacle(is_deadly=True, damage=0),
     )
 
+
 WHEELCHAIR_SLIME_ANIMATION_SPEED = 10
 WHEELCHAIR_SLIME_WIDTH = 89
 WHEELCHAIR_SLIME_HEIGHT = 83
+
 
 def create_wheelchair_slime(x: float, y: float) -> Entity:
     return Entity(
@@ -34,7 +47,9 @@ def create_wheelchair_slime(x: float, y: float) -> Entity:
         Audio(tex.JUMP_AUDIO, trigger="jump"),
     )
 
+
 GROUND_HEIGHT = 40
+
 
 def create_ground_border_down() -> Entity:
     rectangle = Rectangle(0, 0, GAME_WIDTH, GROUND_HEIGHT)

@@ -1,5 +1,6 @@
 from .component import Component
 
+
 class Controllable(Component):
     up: bool
     down: bool
@@ -8,7 +9,7 @@ class Controllable(Component):
     jump: bool
     is_falling: bool
 
-    def __init__(self, up, down, left, right, jump, is_falling = False):
+    def __init__(self, up, down, left, right, jump, is_falling=False):
         self.up = up
         self.down = down
         self.left = left

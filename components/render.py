@@ -1,9 +1,10 @@
 from .component import Component
 from pyray import *
 
+
 class Render(Component):
-    texture_path: str             
-    source_rectangle: Rectangle   
+    texture_path: str
+    source_rectangle: Rectangle
     is_animated: bool
     animation_speed: int
     frames: int
@@ -15,7 +16,21 @@ class Render(Component):
     radius: float
     thickness: float
 
-    def __init__(self, texture_path = None, source_rectangle = None, is_animated = False, rotation = 0, animation_speed = 10, color = None, frames = 0, scale = 1, animation_start_time = 0, on_animation_end = None, radius = None, thickness = 1):
+    def __init__(
+        self,
+        texture_path=None,
+        source_rectangle=None,
+        is_animated=False,
+        rotation=0,
+        animation_speed=10,
+        color=None,
+        frames=0,
+        scale=1,
+        animation_start_time=0,
+        on_animation_end=None,
+        radius=None,
+        thickness=1,
+    ):
         self.texture_path = texture_path
         self.source_rectangle = source_rectangle
         self.is_animated = is_animated
@@ -28,4 +43,3 @@ class Render(Component):
         self.on_animation_end = on_animation_end
         self.radius = radius
         self.thickness = thickness
-

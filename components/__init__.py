@@ -4,7 +4,12 @@ from .singleton import Singleton
 from .singleton import singleton
 from .position import Position
 from .clickable import Clickable
-from .hitbox import Hitbox, get_hitbox_rectangle, hitbox_contains_point, hitboxes_collide
+from .hitbox import (
+    Hitbox,
+    get_hitbox_rectangle,
+    hitbox_contains_point,
+    hitboxes_collide,
+)
 from .movement import Movement
 from .render import Render
 from .controllable import Controllable

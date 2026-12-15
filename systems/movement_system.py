@@ -2,6 +2,7 @@ import math
 from .system import System
 from components import *
 
+
 class MovementSystem(System):
     def load(self):
         pass
@@ -14,7 +15,7 @@ class MovementSystem(System):
                 continue
 
             length = math.hypot(movement.x, movement.y)
-            
+
             if length == 0:
                 continue
 

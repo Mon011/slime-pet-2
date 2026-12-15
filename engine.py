@@ -5,6 +5,7 @@ from components import *
 from events import Event, on_event
 import string_resources as res
 
+
 class OnGameStateChangedEvent(Event):
     game_state: GameState
 
@@ -15,18 +16,29 @@ class OnGameStateChangedEvent(Event):
     def on_trigger(self):
         engine.on_game_state_changed(self.game_state)
 
+
 class Engine:
     entities: list
     systems: list
     background_systems: list
 
     def run(self):
-        set_config_flags(FLAG_WINDOW_HIGHDPI) # This flag fixes resolution scale issue
+        set_config_flags(FLAG_WINDOW_HIGHDPI)  # This flag fixes resolution scale issue
         init_window(SCREEN_WIDTH, SCREEN_HEIGHT, res.TITLE)
         init_audio_device()
         # set_exit_key(KEY_NULL)
         set_target_fps(TARGET_FPS)
-        self.systems = [UISystem(), SurvivalSystem(), EntityGeneratorSystem(), ControlSystem(), MovementSystem(), CollisionSystem(), RenderSystem(), HudSystem(), AudioSystem()]
+        self.systems = [
+            UISystem(),
+            SurvivalSystem(),
+            EntityGeneratorSystem(),
+            ControlSystem(),
+            MovementSystem(),
+            CollisionSystem(),
+            RenderSystem(),
+            HudSystem(),
+            AudioSystem(),
+        ]
         self.background_systems = [GameSaveSystem(), ItemManagementSystem()]
         self._load_background_systems()
         self._load_systems()
@@ -38,10 +50,10 @@ class Engine:
                 self._update_background_systems()
                 end_drawing()
         finally:
-                self._unload_systems()
-                self._unload_background_systems()
-                close_window()
-                close_audio_device()
+            self._unload_systems()
+            self._unload_background_systems()
+            close_window()
+            close_audio_device()
 
     def on_game_state_changed(self, game_state: GameState):
         self._unload_systems()
@@ -73,5 +85,6 @@ class Engine:
     def _unload_background_systems(self):
         for background_system in self.background_systems:
             background_system.unload()
+
 
 engine = Engine()

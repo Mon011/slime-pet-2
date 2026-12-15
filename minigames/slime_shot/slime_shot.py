@@ -4,7 +4,15 @@ from minigames.minigame import Minigame
 from pyray import *
 from components import singleton, Position
 from entities import SLIME_WIDTH, SLIME_HEIGHT
-from .entities import Entity, create_center_slime, create_circle, create_bullet, create_enemy, create_friend_slime
+from .entities import (
+    Entity,
+    create_center_slime,
+    create_circle,
+    create_bullet,
+    create_enemy,
+    create_friend_slime,
+)
+
 
 class SlimeShot(Minigame):
     CIRCLE_RADIUS = 60
@@ -28,7 +36,15 @@ class SlimeShot(Minigame):
     center_y = GAME_HEIGHT / 2
 
     def start(self):
-        self.add_entity(create_circle(self.center_x, self.center_y, self.CIRCLE_RADIUS, self.CIRCLE_THICKNESS, self._on_shot_zone_clicked))
+        self.add_entity(
+            create_circle(
+                self.center_x,
+                self.center_y,
+                self.CIRCLE_RADIUS,
+                self.CIRCLE_THICKNESS,
+                self._on_shot_zone_clicked,
+            )
+        )
         self.add_entity(create_center_slime(self.center_x, self.center_y))
         self.last_enemy_spawn_time = get_time()
         self.shots_fired = 0
@@ -47,7 +63,12 @@ class SlimeShot(Minigame):
     def _is_off_screen(self, bullet: Entity):
         position = bullet.get_component(Position)
 
-        return position.x < 0 or position.x > GAME_WIDTH or position.y < 0 or position.y > GAME_HEIGHT
+        return (
+            position.x < 0
+            or position.x > GAME_WIDTH
+            or position.y < 0
+            or position.y > GAME_HEIGHT
+        )
 
     def _on_shot_zone_clicked(self):
         mouse_position = get_mouse_position()
@@ -56,14 +77,19 @@ class SlimeShot(Minigame):
 
         direction_x = target_x - self.center_x
         direction_y = target_y - self.center_y
-        
-        bullet = create_bullet(self.center_x, self.center_y, direction_x, direction_y, 5, 5)
+
+        bullet = create_bullet(
+            self.center_x, self.center_y, direction_x, direction_y, 5, 5
+        )
         self.add_entity(bullet)
         self.shots_fired += 1
 
     def _get_spawn_interval(self) -> float:
         steps = self.shots_fired // self.SHOTS_PER_SPAWN_STEP
-        return max(self.MIN_SPAWN_INTERVAL, self.SPAWN_INTERVAL - steps * self.SPAWN_INTERVAL_STEP)
+        return max(
+            self.MIN_SPAWN_INTERVAL,
+            self.SPAWN_INTERVAL - steps * self.SPAWN_INTERVAL_STEP,
+        )
 
     def _get_enemy_speed(self) -> float:
         steps = self.shots_fired // self.SHOTS_PER_SPEED_STEP
@@ -72,18 +98,26 @@ class SlimeShot(Minigame):
     def _spawn_enemy(self):
         x, y = self._get_random_edge_position()
         direction_x, direction_y = self._get_direction_to_center(x, y)
-        self.add_entity(create_enemy(x, y, direction_x, direction_y, self._get_enemy_speed()))
+        self.add_entity(
+            create_enemy(x, y, direction_x, direction_y, self._get_enemy_speed())
+        )
 
     def _spawn_friend(self):
         x, y = self._get_random_edge_position()
         direction_x, direction_y = self._get_direction_to_center(x, y)
-        self.add_entity(create_friend_slime(x, y, direction_x, direction_y, self.ENEMY_SPEED, self._collect_friend))
+        self.add_entity(
+            create_friend_slime(
+                x, y, direction_x, direction_y, self.ENEMY_SPEED, self._collect_friend
+            )
+        )
 
     def _collect_friend(self):
         self.collect_coins(self.COIN_GRANT_VALUE)
 
     def _get_direction_to_center(self, x: float, y: float) -> tuple[float, float]:
-        return self.center_x - (x + SLIME_WIDTH / 2), self.center_y - (y + SLIME_HEIGHT / 2)
+        return self.center_x - (x + SLIME_WIDTH / 2), self.center_y - (
+            y + SLIME_HEIGHT / 2
+        )
 
     def _get_random_edge_position(self) -> tuple[float, float]:
         max_x = GAME_WIDTH - SLIME_WIDTH
@@ -96,4 +130,3 @@ class SlimeShot(Minigame):
         if side == "left":
             return 0, random.uniform(0, max_y)
         return max_x, random.uniform(0, max_y)
-

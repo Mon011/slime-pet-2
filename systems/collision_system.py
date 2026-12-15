@@ -4,6 +4,7 @@ from entities import EntityType, Entity
 from events import OnGameOverEvent, on_event
 from pyray import *
 
+
 class CollisionSystem(System):
 
     def load(self):
@@ -13,7 +14,7 @@ class CollisionSystem(System):
         self._check_combat()
 
         slime = self._get_slime_entity()
-        if(slime is None):
+        if slime is None:
             return
 
         self._check_collision(slime)
@@ -22,10 +23,16 @@ class CollisionSystem(System):
         pass
 
     def _check_combat(self):
-        fighters = [e for e in singleton.state_data.entities if e.has_component(Stats) and e.has_component(Hitbox) and e.has_component(Position)]
+        fighters = [
+            e
+            for e in singleton.state_data.entities
+            if e.has_component(Stats)
+            and e.has_component(Hitbox)
+            and e.has_component(Position)
+        ]
 
         for index, first in enumerate(fighters):
-            for second in fighters[index + 1:]:
+            for second in fighters[index + 1 :]:
                 first_stats = first.get_component(Stats)
                 second_stats = second.get_component(Stats)
                 if first_stats.is_projectile == second_stats.is_projectile:
@@ -33,7 +40,12 @@ class CollisionSystem(System):
                 if first_stats.health <= 0 or second_stats.health <= 0:
                     continue
 
-                if hitboxes_collide(first.get_component(Hitbox), first.get_component(Position), second.get_component(Hitbox), second.get_component(Position)):
+                if hitboxes_collide(
+                    first.get_component(Hitbox),
+                    first.get_component(Position),
+                    second.get_component(Hitbox),
+                    second.get_component(Position),
+                ):
                     first_stats.health -= second_stats.damage
                     second_stats.health -= first_stats.damage
 
@@ -64,7 +76,11 @@ class CollisionSystem(System):
 
             hitbox = entity.get_component(Hitbox)
             position = entity.get_component(Position)
-            if hitbox is None or position is None or not hitboxes_collide(slime_hitbox, slime_position, hitbox, position):
+            if (
+                hitbox is None
+                or position is None
+                or not hitboxes_collide(slime_hitbox, slime_position, hitbox, position)
+            ):
                 continue
 
             collectible = entity.get_component(Collectible)
@@ -79,4 +95,3 @@ class CollisionSystem(System):
             if obstacle is not None and obstacle.is_deadly:
                 on_event(OnGameOverEvent())
                 return
-
