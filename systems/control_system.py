@@ -61,6 +61,7 @@ class ControlSystem(System):
         if controllable.jump and not controllable.is_falling and is_key_down(KEY_SPACE):
             movement.jump_force = -self.BASE_JUMP_POWER
             controllable.is_falling = True
+            trigger_audio(entity, "jump")
 
         #TODO: Organize jump forces & other variables
 

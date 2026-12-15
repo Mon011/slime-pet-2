@@ -6,9 +6,13 @@ from minigames.minigame import Minigame
 from .entities import create_tubes, TUBE_WIDTH, TUBE_SPEED
 
 class FloopyBird(Minigame):
-    MAX_TUBES = 50
-    TUBE_GAP = 100
-    TUBE_SPACING = 150
+    TUBE_GAP = 120
+    TUBE_SPACING = 200
+    MIN_TUBE_GAP = 90
+    MIN_TUBE_SPACING = 120
+    TUBE_GAP_STEP = 5
+    TUBE_SPACING_STEP = 10
+    COINS_PER_STEP = 10
     TUBE_MIN_HEIGHT = 30
     COIN_GRANT_VALUE = 1
 
@@ -30,21 +34,30 @@ class FloopyBird(Minigame):
         hitbox = entity.get_component(Hitbox)
         return position.x + hitbox.rectangle.width < 0
 
+    def _get_difficulty_steps(self) -> int:
+        return singleton.state_data.collected_coins // self.COINS_PER_STEP
+
+    def _get_tube_gap(self) -> int:
+        return max(self.MIN_TUBE_GAP, self.TUBE_GAP - self._get_difficulty_steps() * self.TUBE_GAP_STEP)
+
+    def _get_tube_spacing(self) -> int:
+        return max(self.MIN_TUBE_SPACING, self.TUBE_SPACING - self._get_difficulty_steps() * self.TUBE_SPACING_STEP)
+
     def _generate_tubes(self):
         tubes = self._get_tubes()
         last_x = max((t.get_component(Position).x for t in tubes), default=GAME_WIDTH - self.TUBE_SPACING)
 
-        while len(tubes) + 1 <= self.MAX_TUBES:
-            last_x += self.TUBE_SPACING
-            gap_y = random.randint(self.TUBE_MIN_HEIGHT, GAME_HEIGHT - self.TUBE_MIN_HEIGHT - self.TUBE_GAP)
-            for tube in create_tubes(last_x, gap_y, self.TUBE_GAP):
+        while last_x + self._get_tube_spacing() <= GAME_WIDTH + self.TUBE_SPACING:
+            tube_gap = self._get_tube_gap()
+            last_x += self._get_tube_spacing()
+            gap_y = random.randint(self.TUBE_MIN_HEIGHT, GAME_HEIGHT - self.TUBE_MIN_HEIGHT - tube_gap)
+            for tube in create_tubes(last_x, gap_y, tube_gap):
                 self.add_entity(tube)
-                tubes.append(tube)
-            self.add_entity(self._generate_coin(last_x, gap_y))
+            self.add_entity(self._generate_coin(last_x, gap_y, tube_gap))
 
-    def _generate_coin(self, tube_x: float, gap_y: float) -> Entity:
+    def _generate_coin(self, tube_x: float, gap_y: float, tube_gap: float) -> Entity:
         x = tube_x + (TUBE_WIDTH - COIN_WIDTH) / 2
-        y = gap_y + (self.TUBE_GAP - COIN_HEIGHT) / 2
+        y = gap_y + (tube_gap - COIN_HEIGHT) / 2
         return create_coin(x, y, self._collect_coin, Movement(TUBE_SPEED, x=-1))
 
     def _collect_coin(self):

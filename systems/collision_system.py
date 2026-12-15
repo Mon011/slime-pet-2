@@ -69,8 +69,10 @@ class CollisionSystem(System):
 
             collectible = entity.get_component(Collectible)
             if collectible is not None:
-                collectible.on_collect()
-                singleton.state_data.entities.remove(entity)
+                if not collectible.collected:
+                    collectible.collected = True
+                    collectible.on_collect()
+                    trigger_audio(entity, "collect")
                 continue
 
             obstacle = entity.get_component(Obstacle)

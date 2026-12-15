@@ -1,5 +1,5 @@
 from pyray import Rectangle, ORANGE, BLACK, RED, GOLD
-from components import Render, Position, Hitbox, Clickable, Movement, Obstacle, Stats, Collectible
+from components import Render, Position, Hitbox, Clickable, Movement, Obstacle, Stats, Collectible, Audio
 from entities import Entity, EntityType, SLIME_WIDTH, SLIME_HEIGHT
 import texture_resources as tex
 
@@ -28,6 +28,7 @@ def create_bullet(x: float, y: float, direction_x: float, direction_y: float, ra
         Hitbox(radius=radius),
         Movement(speed=10, x=direction_x, y=direction_y),
         Stats(health=1, damage=1, is_projectile=True),
+        Audio(tex.GUNSHOT_AUDIO, autoplay=True),
     )
 
 def create_enemy(x: float, y: float, direction_x: float, direction_y: float, speed: float) -> Entity:
@@ -49,5 +50,6 @@ def create_friend_slime(x: float, y: float, direction_x: float, direction_y: flo
         Hitbox(Rectangle(0, 0, SLIME_WIDTH, SLIME_HEIGHT)),
         Movement(speed, x=direction_x, y=direction_y),
         Collectible(on_collect),
+        Audio(tex.COIN_AUDIO, trigger="collect"),
         Stats(health=1, damage=1),
     )

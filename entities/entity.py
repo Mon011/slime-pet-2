@@ -1,6 +1,6 @@
 import typing
 from pyray import Rectangle
-from components import Component, Render, Position, Hitbox, Movement, Controllable, Gravity, Obstacle, Collectible, Clickable
+from components import Component, Render, Position, Hitbox, Movement, Controllable, Gravity, Obstacle, Collectible, Clickable, Audio
 from config import GAME_WIDTH, GAME_HEIGHT
 import texture_resources as tex
 from .entity_type import EntityType
@@ -18,6 +18,9 @@ class Entity:
             if component_type == type(c):
                 return c
 
+    def get_components(self, component_type: type) -> list[Component]:
+        return [c for c in self.components if component_type == type(c)]
+
     def has_component(self, component_type: type) -> bool:
         return self.get_component(component_type) is not None
 
@@ -34,7 +37,7 @@ def create_slime(x: float, y: float) -> Entity:
         Hitbox(Rectangle(0, 0, SLIME_WIDTH, SLIME_HEIGHT)),
         Movement(SLIME_SPEED),
         Controllable(up=True, down=True, left=True, right=True, jump=False),
-        Gravity()
+        Gravity(),
     )
 
 PET_SLIME_SCALE = 2
@@ -81,6 +84,7 @@ def create_coin(x: float, y: float, on_collect: callable, movement: Movement = N
         Position(x, y),
         Hitbox(Rectangle(0, 0, COIN_WIDTH, COIN_HEIGHT)),
         Collectible(on_collect),
+        Audio(tex.COIN_AUDIO, trigger="collect"),
     ]
     if movement is not None:
         components.append(movement)

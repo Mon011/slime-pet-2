@@ -13,3 +13,4 @@ from .gravity import Gravity
 from .collectible import Collectible
 from .ground import Ground
 from .stats import Stats
+from .audio import Audio, trigger_audio

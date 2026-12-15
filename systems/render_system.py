@@ -22,13 +22,17 @@ class RenderSystem(System):
 
         self._render_to_screen()
 
+    def _is_collected(self, entity) -> bool:
+        collectible = entity.get_component(Collectible)
+        return collectible is not None and collectible.collected
+
     def _render_entities(self):
         used_textures = set()
 
         for entity in singleton.state_data.entities:
             render = entity.get_component(Render)
             position = entity.get_component(Position)
-            if render is None or position is None:
+            if render is None or position is None or self._is_collected(entity):
                 continue
 
             if render.radius is not None:

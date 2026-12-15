@@ -4,6 +4,7 @@ from config import *
 from components import singleton, GameState
 import ui_components.buttons as button
 import texture_resources as tex
+from events import on_event, OnExitEvent
 
 class MenuScene(Scene):
     BANNER_SCALE = 0.8
@@ -46,6 +47,4 @@ def navigate_to_credits():
     singleton.state = GameState.CREDITS
 
 def exit():
-    close_window()
-    exit()
-    
+    on_event(OnExitEvent())

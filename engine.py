@@ -23,15 +23,16 @@ class Engine:
     def run(self):
         set_config_flags(FLAG_WINDOW_HIGHDPI) # This flag fixes resolution scale issue
         init_window(SCREEN_WIDTH, SCREEN_HEIGHT, res.TITLE)
+        init_audio_device()
         # set_exit_key(KEY_NULL)
         set_target_fps(TARGET_FPS)
-        self.systems = [UISystem(), SurvivalSystem(), EntityGeneratorSystem(), ControlSystem(), MovementSystem(), CollisionSystem(), RenderSystem(), HudSystem()]
+        self.systems = [UISystem(), SurvivalSystem(), EntityGeneratorSystem(), ControlSystem(), MovementSystem(), CollisionSystem(), RenderSystem(), HudSystem(), AudioSystem()]
         self.background_systems = [GameSaveSystem(), ItemManagementSystem()]
         self._load_background_systems()
         self._load_systems()
 
         try:
-            while not window_should_close():
+            while not window_should_close() and not singleton.exit_requested:
                 begin_drawing()
                 self._update_systems()
                 self._update_background_systems()
@@ -40,6 +41,7 @@ class Engine:
                 self._unload_systems()
                 self._unload_background_systems()
                 close_window()
+                close_audio_device()
 
     def on_game_state_changed(self, game_state: GameState):
         self._unload_systems()

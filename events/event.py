@@ -54,6 +54,11 @@ class OnHungerDecreaseEvent(Event):
     def on_trigger(self) -> threading.Thread:
         slime_data.hunger -= self.decrease_hunger_amount
 
+class OnExitEvent(Event):
+    @on_threaded_event
+    def on_trigger(self) -> threading.Thread:
+        singleton.exit_requested = True
+
 class OnGameOverEvent(Event):
     @on_threaded_event
     def on_trigger(self) -> threading.Thread:

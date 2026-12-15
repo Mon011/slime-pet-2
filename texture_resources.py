@@ -2,6 +2,8 @@ from pathlib import Path
 
 ASSETS = Path("assets")
 
+### TEXTURES ###
+
 MAIN_MENU_BACKGROUND = str(ASSETS / "backgrounds" / "main-menu.png")
 MAP_BACKGROUND = str(ASSETS / "backgrounds" / "map-scene.png")
 PARK_BACKGROUND = str(ASSETS / "backgrounds" / "park-scene.png")
@@ -38,3 +40,12 @@ ITEMS = ASSETS / "items"
 
 def item_sprite(sprite_name: str) -> str:
     return str(ITEMS / sprite_name)
+
+### AUDIO ###
+
+MAIN_OST_AUDIO = ASSETS / "audio" / "main-ost.mp3"
+SHOP_OST_AUDIO = ASSETS / "audio" / "shop-ost.mp3"
+GUNSHOT_AUDIO = ASSETS / "audio" / "gunshot.mp3"
+COIN_AUDIO = ASSETS / "audio" / "coin.mp3"
+JUMP_AUDIO = ASSETS / "audio" / "jump.mp3"
+GAME_OVER_AUDIO = ASSETS / "audio" / "game_over.mp3"

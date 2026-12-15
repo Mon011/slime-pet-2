@@ -1,5 +1,5 @@
 from pyray import Rectangle, GREEN
-from components import Render, Position, Hitbox, Movement, Obstacle, Gravity, Controllable, Ground
+from components import Render, Position, Hitbox, Movement, Obstacle, Gravity, Controllable, Ground, Audio
 from config import GAME_WIDTH, GAME_HEIGHT
 from entities import Entity, EntityType
 import texture_resources as tex
@@ -31,6 +31,7 @@ def create_wheelchair_slime(x: float, y: float) -> Entity:
         Hitbox(Rectangle(0, 0, WHEELCHAIR_SLIME_WIDTH, WHEELCHAIR_SLIME_HEIGHT)),
         Gravity(30),
         Controllable(up=False, down=False, left=False, right=False, jump=True),
+        Audio(tex.JUMP_AUDIO, trigger="jump"),
     )
 
 GROUND_HEIGHT = 40
