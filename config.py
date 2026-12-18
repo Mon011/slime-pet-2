@@ -1,5 +1,8 @@
+import sys
 from pathlib import Path
 from platformdirs import PlatformDirs
+
+BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 
 dirs = PlatformDirs(appname="SlimePet2", appauthor="mono-dev")
 
@@ -14,7 +17,7 @@ GAME_SCALE = SCREEN_WIDTH // GAME_WIDTH
 BORDER_DOWN_MARGIN = 20
 
 GAME_SAVE_FILE = dirs.user_data_path / "gamesave.json"
-ITEMS_FILE = Path("data") / "items.json"
+ITEMS_FILE = BASE_DIR / "data" / "items.json"
 
 CHEST_CAPACITY = 36
 MAX_HEALTHPOINTS = 100

@@ -1,6 +1,6 @@
-from pathlib import Path
+from config import BASE_DIR
 
-ASSETS = Path("assets")
+ASSETS = BASE_DIR / "assets"
 
 ### TEXTURES ###
 

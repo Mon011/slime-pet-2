@@ -399,3 +399,8 @@ Makefile
 
 # pyenv
 .python-version
+
+# PyInstaller
+/build/
+/dist/
+/SlimePet2.spec
