@@ -7,7 +7,7 @@ import texture_resources as tex
 
 
 class CreditsScene(Scene):
-    BANNER_SCALE = 0.8
+    BANNER_SCALE = Scale.DOUBLED
     BUTTON_WIDTH = 250
     BUTTON_HEIGHT = 80
     BUTTON_MARGIN = 30
@@ -30,10 +30,10 @@ class CreditsScene(Scene):
 
     def render(self):
         clear_background(WHITE)
-        draw_texture_ex(self.background, [0, 0], 0, 1, WHITE)
+        draw_texture_ex(self.background, [0, 0], 0, Scale.QUADRUPLED, WHITE)
         draw_texture_ex(
             self.banner,
-            [SCREEN_WIDTH / 2 - self.banner.width * self.BANNER_SCALE / 2, 0],
+            [SCREEN_WIDTH // 2 - self.banner.width * self.BANNER_SCALE // 2, 0],
             0,
             self.BANNER_SCALE,
             WHITE,

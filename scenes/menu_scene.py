@@ -1,3 +1,4 @@
+import math
 from pyray import *
 from .scene import Scene
 from config import *
@@ -8,7 +9,10 @@ from events import on_event, OnExitEvent
 
 
 class MenuScene(Scene):
-    BANNER_SCALE = 0.8
+    BANNER_SCALE = Scale.DOUBLED
+    BANNER_Y = 20
+    BANNER_BOB_AMPLITUDE = 8
+    BANNER_BOB_SPEED = 2
     BUTTON_MARGIN = 30
 
     background: Texture2D
@@ -25,14 +29,8 @@ class MenuScene(Scene):
         self.exit_button = load_texture(tex.EXIT_BUTTON)
 
     def render(self):
-        draw_texture_ex(self.background, [0, 0], 0, 1, WHITE)
-        draw_texture_ex(
-            self.banner,
-            [SCREEN_WIDTH / 2 - self.banner.width * self.BANNER_SCALE // 2, 0],
-            0,
-            self.BANNER_SCALE,
-            WHITE,
-        )
+        draw_texture_ex(self.background, [0, 0], 0, Scale.QUADRUPLED, WHITE)
+        draw_texture_ex(self.banner, self._banner_position(), 0, self.BANNER_SCALE, WHITE)
         button.multiple_state_button(
             self.play_button,
             SCREEN_WIDTH // 2 - self.play_button.width // 2,
@@ -56,6 +54,11 @@ class MenuScene(Scene):
             Scale.DEFAULT,
             exit,
         )
+
+    def _banner_position(self):
+        x = SCREEN_WIDTH // 2 - self.banner.width * self.BANNER_SCALE // 2
+        offset = math.sin(get_time() * self.BANNER_BOB_SPEED) * self.BANNER_BOB_AMPLITUDE
+        return [x, self.BANNER_Y + round(offset)]
 
     def unload(self):
         unload_texture(self.background)
